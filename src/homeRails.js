@@ -500,13 +500,115 @@ async function getRails({ force = false } = {}) {
   return cache.payload;
 }
 
+/* --------------------------------------------------------------
+ * PÁGINA "MÁS VENDIDOS" DE LA TIENDA (2-dic-2026)
+ *
+ * El primer ítem del menú lleva a /mas-vendidos/, una grilla con lo que más
+ * se vendió en los ÚLTIMOS 30 DÍAS. El orden "más vendidos" de Tiendanube
+ * cuenta las ventas de siempre y no se le puede cambiar la ventana: medido el
+ * 2-dic, ponía el buzo polar 5º y la campera térmica 9ª, y no mostraba arriba
+ * las alpargatas ni las bermudas, que eran lo que se vendía.
+ *
+ * Misma cuenta que el riel `mas_vendidos` (sales_30d, que el cron refresca
+ * todos los días a las 06:45 de Argentina) y el mismo piso (`eligibleSQL`:
+ * publicado, con foto, precio, stock y curva de talles). Respeta "no lo quiero
+ * en el home" (blocked_ids). A diferencia del riel, no saca lo que ya salió
+ * en otro riel: acá la lista va entera.
+ *
+ * En un mes flojo, si quedan menos de MV_MINIMO, se completa con lo más
+ * vendido de 90 días (orders_cache: pagos y no cancelados), DESPUÉS de los
+ * de 30 días. La página de la tienda, con menos de 4, manda a /eshop/.
+ * -------------------------------------------------------------- */
+const MV_MAXIMO = 24;
+const MV_MINIMO = 8;
+const MV_DIAS_RELLENO = 90;
+
+async function buildMasVendidos() {
+  const cfg = await getRailsConfig();
+  const transferPct = Number(cfg.transfer_discount_pct) > 0 ? Number(cfg.transfer_discount_pct) : null;
+  const bloqueados = idList(cfg.blocked_ids, 200);
+
+  const { rows } = await pool.query(
+    `SELECT ${CARD_COLUMNS}
+       FROM products_cache
+      WHERE ${eligibleSQL()}
+        AND COALESCE(sales_30d, 0) > 0
+        AND id <> ALL($2::bigint[])
+      ORDER BY sales_30d DESC, stock DESC
+      LIMIT $1`,
+    [MV_MAXIMO, bloqueados]
+  );
+
+  let relleno = [];
+  if (rows.length < MV_MINIMO) {
+    const fuera = [...bloqueados, ...rows.map((r) => Number(r.id))];
+    const res = await pool.query(
+      `WITH ventas AS (
+         SELECT (item->>'product_id')::bigint AS id,
+                SUM(COALESCE(NULLIF(item->>'quantity', '')::int, 1)) AS unidades
+           FROM orders_cache o, jsonb_array_elements(o.products::jsonb) AS item
+          WHERE o.created_at > now() - ($3::int * interval '1 day')
+            AND o.cancelled_at IS NULL
+            AND o.payment_status = 'paid'
+          GROUP BY 1
+       )
+       SELECT ${CARD_COLUMNS}
+         FROM products_cache
+         JOIN ventas USING (id)
+        WHERE ${eligibleSQL()}
+          AND id <> ALL($2::bigint[])
+        ORDER BY ventas.unidades DESC, stock DESC
+        LIMIT $1`,
+      [MV_MINIMO - rows.length, fuera, MV_DIAS_RELLENO]
+    ).catch((err) => {
+      // Sin el relleno la página igual sale con lo de 30 días.
+      console.error('[masVendidos] Relleno de 90 días:', err.message);
+      return { rows: [] };
+    });
+    relleno = res.rows;
+  }
+
+  const products = [...rows, ...relleno]
+    .map((r) => toCard(r, { transferPct }))
+    .filter((c) => c.url && c.image);
+  return {
+    generated_at: new Date().toISOString(),
+    dias: 30,
+    relleno_dias: relleno.length ? MV_DIAS_RELLENO : null,
+    products,
+  };
+}
+
+let cacheMv = { payload: null, builtAt: 0 };
+let rebuildingMv = null;
+
+function rebuildMv() {
+  if (rebuildingMv) return rebuildingMv;
+  rebuildingMv = buildMasVendidos()
+    .then((payload) => {
+      cacheMv = { payload, builtAt: Date.now() };
+      return payload;
+    })
+    .finally(() => { rebuildingMv = null; });
+  return rebuildingMv;
+}
+
+async function getMasVendidos({ force = false } = {}) {
+  const age = Date.now() - cacheMv.builtAt;
+  if (force || !cacheMv.payload) return rebuildMv();
+  if (age > CACHE_TTL_MS) rebuildMv().catch((err) => console.error('[masVendidos] Rebuild:', err.message));
+  return cacheMv.payload;
+}
+
 /** Para invalidar después de un sync de catálogo o de ventas. */
 function invalidate() {
   cache = { payload: null, builtAt: 0 };
+  cacheMv = { payload: null, builtAt: 0 };
 }
 
 module.exports = {
   RULES, SPECIAL_RULES, DEFAULT_CONFIG, CACHE_TTL_MS, SLOT_IDS, LAYOUTS,
   getRails, getRailsConfig, saveRailsConfig, validateConfig,
   buildPayload, invalidate, productPath,
+  getMasVendidos, buildMasVendidos, MV_MAXIMO, MV_MINIMO,
 };

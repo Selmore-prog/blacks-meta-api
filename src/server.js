@@ -29,7 +29,7 @@ const { notifyPublishResult, notifyWeeklyReport } = require('./notifier');
 const { generateMonthlyPlan, regenerateSlotTopic, getPlan, nextPlannableMonth } = require('./planner');
 const { buildInterest } = require('./productInterest');
 const { getRails, getRailsConfig, saveRailsConfig, validateConfig, buildPayload,
-  invalidate: invalidateRails, RULES, SPECIAL_RULES, SLOT_IDS, LAYOUTS } = require('./homeRails');
+  invalidate: invalidateRails, RULES, SPECIAL_RULES, SLOT_IDS, LAYOUTS, getMasVendidos } = require('./homeRails');
 const flashSale = require('./flashSale');
 const comboDiscount = require('./comboDiscount');
 const cartRecovery = require('./cartRecovery');
@@ -108,6 +108,9 @@ app.use(async (req, res, next) => {
     // La ficha mayorista pregunta si hay una versión por unidad del producto.
     // Sólo lectura: devuelve un producto minorista publicado (nombre, link, foto, precio).
     '/api/minorista',
+    // Página "Más vendidos" de la tienda: lo más vendido en 30 días. Sólo
+    // lectura, las mismas tarjetas que el riel del home (nombre, foto, precio).
+    '/api/mas-vendidos',
     // Portal del equipo: la pantalla de ingreso y su hoja de estilos. No exponen
     // nada — son el formulario de login y CSS. Ver src/teamPortal.js.
     '/equipo.html', '/equipo.js', '/works-panel.js', '/dashboard.css', '/api/team/login', '/api/team/user-login'];
@@ -1273,6 +1276,16 @@ app.get('/api/home/rails', publicGetCors, wrap(async (req, res) => {
   // en ~30s y las visitas nunca esperan (SWR sirve lo viejo mientras refresca).
   res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=300');
   res.json({ ...payload, flash, blocks: bloques.blocks || {} });
+}));
+
+/* Página "Más vendidos" de la tienda (/mas-vendidos/, primer ítem del menú):
+   lo más vendido de los últimos 30 días, con stock y talles. Ver
+   getMasVendidos en src/homeRails.js. Las ventas cambian una vez por día
+   (cron de las 06:45): 5 min de caché fuerte y 1 h de revalidación atrás. */
+app.options('/api/mas-vendidos', publicGetCors);
+app.get('/api/mas-vendidos', publicGetCors, wrap(async (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+  res.json(await getMasVendidos({ force: req.query.force === '1' }));
 }));
 
 // Catálogo de reglas disponibles + la config actual. Lo consume la pestaña
