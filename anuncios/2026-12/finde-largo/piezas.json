@@ -1,7 +1,7 @@
 {
-  "_que_es": "Piezas del FINDE LARGO DE VERANO (sábado 5 al martes 8 de diciembre de 2026). Mismos precios que el Black Friday, los pone revision-finde-largo/aplicar.cjs (tiendanube-tpl): jean $39.999, alpargatas $26.999, remera $19.999, pack x2 remeras $37.999, chomba $30.999. Tachado = precio de lista de la tienda. Generar: python3 scripts/piezas-black-friday.py anuncios/2026-12/finde-largo/piezas.json ~/Desktop/piezas-motor/diciembre/finde-largo --guia",
+  "_que_es": "Piezas del FINDE LARGO DE VERANO (arrancó el jueves 3-dic a pedido de Sebastián, termina el martes 8 a las 23:59). Mismos precios que el Black Friday, los pone revision-finde-largo/aplicar.cjs (tiendanube-tpl): jean $39.999, alpargatas $26.999, remera $19.999, pack x2 remeras $37.999, chomba $30.999. Tachado = precio de lista de la tienda. Generar: python3 scripts/piezas-black-friday.py anuncios/2026-12/finde-largo/piezas.json ~/Desktop/piezas-motor/diciembre/finde-largo --guia",
   "evento": "FINDE LARGO",
-  "fecha": "5 al 8 de diciembre · sólo online",
+  "fecha": "Hasta el martes 8 · sólo online",
   "banda_derecha": "Hasta 6 cuotas|sin interés",
   "piezas": [
     {
