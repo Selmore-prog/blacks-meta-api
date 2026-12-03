@@ -1,0 +1,44 @@
+{
+  "adset": "120251727975350783",
+  "piezas": [
+    {
+      "nombre": "FL1 · Jean · $39.999",
+      "tipo": "imagen",
+      "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/45/01-jean_45.jpg",
+      "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/916/01-jean_916.jpg",
+      "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/01-jean_11.jpg",
+      "titulo": "Jean clásico recto — $39.999",
+      "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis y 6 cuotas",
+      "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+      "texto_feed": "FINDE LARGO ☀️ El jean clásico recto que más vendemos baja de $43.999 a $39.999, y a $35.999 pagando por transferencia. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Sólo hasta el martes 8.",
+      "texto_vertical": "FINDE LARGO ☀️ Jean clásico recto a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas. Hasta el martes 8."
+    },
+    {
+      "nombre": "FL5 · Alpargatas · $26.999",
+      "tipo": "imagen",
+      "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/45/05-alpargatas_45.jpg",
+      "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/916/05-alpargatas_916.jpg",
+      "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/05-alpargatas_11.jpg",
+      "titulo": "Alpargatas Rueda — $26.999",
+      "descripcion": "$24.299 por transferencia · Sólo hasta el martes 8",
+      "url": "https://blacksindumentaria.com.ar/productos/alpargatas-rueda-yute-clasica-argentina-original-lbbwl/",
+      "texto_feed": "FINDE LARGO ☀️ Las alpargatas Rueda bajan de $29.999 a $26.999, y a $24.299 pagando por transferencia. Suela de yute, del 4 al 12 US y en 3 colores. Sólo en la tienda online y hasta el martes 8.",
+      "texto_vertical": "FINDE LARGO ☀️ Alpargatas Rueda a $26.999 ($24.299 por transferencia). Hasta el martes 8."
+    },
+    {
+      "nombre": "FL4 · Carrusel · Precios del finde",
+      "tipo": "carrusel",
+      "url": "https://blacksindumentaria.com.ar/",
+      "cta": "SHOP_NOW",
+      "ordenar_por_rendimiento": true,
+      "texto_feed": "FINDE LARGO ☀️ Los más vendidos de Blacks con precio especial, sólo hasta el martes 8: jean $39.999, alpargatas $26.999, remera $19.999, pack x2 remeras $37.999 y chomba $30.999. 10% menos por transferencia y hasta 6 cuotas sin interés.",
+      "tarjetas": [
+        { "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/01-jean_11.jpg", "titulo": "Jean clásico — $39.999", "descripcion": "$35.999 por transferencia", "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/" },
+        { "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/05-alpargatas_11.jpg", "titulo": "Alpargatas Rueda — $26.999", "descripcion": "$24.299 por transferencia", "url": "https://blacksindumentaria.com.ar/productos/alpargatas-rueda-yute-clasica-argentina-original-lbbwl/" },
+        { "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/06-remera_11.jpg", "titulo": "Remera de algodón — $19.999", "descripcion": "$17.999 por transferencia", "url": "https://blacksindumentaria.com.ar/productos/remera-lisa-algodon-pampero/" },
+        { "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/04-pack-remeras_11.jpg", "titulo": "Pack x2 remeras — $37.999", "descripcion": "$34.199 por transferencia", "url": "https://blacksindumentaria.com.ar/productos/pack-x2-remera-lisa-algodon-pampero/" },
+        { "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/finde-largo/11/03-chomba_11.jpg", "titulo": "Chomba micropiqué — $30.999", "descripcion": "$27.899 por transferencia", "url": "https://blacksindumentaria.com.ar/productos/chomba-micropique-pampero/" }
+      ]
+    }
+  ]
+}

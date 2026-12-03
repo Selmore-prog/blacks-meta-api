@@ -1,0 +1,107 @@
+{
+  "_que_es": "Piezas del FINDE LARGO DE VERANO (sábado 5 al martes 8 de diciembre de 2026). Mismos precios que el Black Friday, los pone revision-finde-largo/aplicar.cjs (tiendanube-tpl): jean $39.999, alpargatas $26.999, remera $19.999, pack x2 remeras $37.999, chomba $30.999. Tachado = precio de lista de la tienda. Generar: python3 scripts/piezas-black-friday.py anuncios/2026-12/finde-largo/piezas.json ~/Desktop/piezas-motor/diciembre/finde-largo --guia",
+  "evento": "FINDE LARGO",
+  "fecha": "5 al 8 de diciembre · sólo online",
+  "banda_derecha": "Hasta 6 cuotas|sin interés",
+  "piezas": [
+    {
+      "clave": "01-jean",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros4.5.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros9.16.png",
+      "posicion": "arriba",
+      "recorte": 0,
+      "titular": "JEAN CLÁSICO RECTO",
+      "bajada": "Del 40 al 54 · 5 colores",
+      "lista": 50999,
+      "precio": 39999,
+      "beneficio": "$35.999 por transferencia|Llevá 2: envío gratis y 6 cuotas",
+      "productos": [
+        298859922
+      ]
+    },
+    {
+      "clave": "03-chomba",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/nuevas 4.5/chombamicropique.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/nuevas 9.16/chomba micropique.png",
+      "recorte": 0,
+      "titular": "CHOMBA MICROPIQUÉ",
+      "bajada": "Del S al XXXL · 4 colores",
+      "lista": 39999,
+      "precio": 30999,
+      "beneficio": "$27.899 por transferencia",
+      "productos": [
+        203561925
+      ],
+      "bajar_916": 0.15
+    },
+    {
+      "clave": "04-pack-remeras",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/remera-colores_45.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/remera-colores_916.png",
+      "fuente_11": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/remera-colores_11.png",
+      "posicion": "arriba",
+      "recorte": 1,
+      "escala_45": 0.8,
+      "escala_916": 0.78,
+      "escala_11": 0.62,
+      "titular": "PACK X2 REMERAS",
+      "bajada": "100% algodón · Del S al XXXL · 4 colores",
+      "lista": 51999,
+      "precio": 37999,
+      "beneficio": "$34.199 por transferencia",
+      "productos": [
+        353824358
+      ]
+    },
+    {
+      "clave": "05-alpargatas",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/alpargatas4.5.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/alpargatas 9.16",
+      "posicion": "arriba",
+      "recorte": 1,
+      "titular": "ALPARGATAS RUEDA",
+      "bajada": "Del 4 al 12 US · 3 colores",
+      "lista": 36999,
+      "precio": 26999,
+      "beneficio": "$24.299 por transferencia",
+      "productos": [
+        354993720
+      ]
+    },
+    {
+      "clave": "06-remera",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/remera-colores_45.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/remera-colores_916.png",
+      "fuente_11": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/remera-colores_11.png",
+      "posicion": "arriba",
+      "recorte": 1,
+      "escala_45": 0.8,
+      "escala_916": 0.78,
+      "escala_11": 0.62,
+      "titular": "REMERA DE ALGODÓN",
+      "bajada": "Del S al XXXL · 4 colores",
+      "lista": 35999,
+      "precio": 19999,
+      "beneficio": "$17.999 por transferencia",
+      "productos": [
+        136305274
+      ]
+    },
+    {
+      "clave": "07-jean-ultimo-dia",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros4.5.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros9.16.png",
+      "posicion": "arriba",
+      "recorte": 0,
+      "fecha": "Último día · termina hoy a las 23:59",
+      "titular": "JEAN CLÁSICO RECTO",
+      "bajada": "Del 40 al 54 · 5 colores",
+      "lista": 50999,
+      "precio": 39999,
+      "beneficio": "$35.999 por transferencia|Llevá 2: envío gratis y 6 cuotas",
+      "productos": [
+        298859922
+      ]
+    }
+  ]
+}
