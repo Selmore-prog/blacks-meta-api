@@ -30,6 +30,9 @@
  *   node scripts/setup-finde-largo.js --activar       → prende las ofertas ya
  *   node scripts/setup-finde-largo.js --ultimo-dia    → prende también el "Último día" ya
  *   node scripts/setup-finde-largo.js --terminar      → pausa todo
+ *   node scripts/setup-finde-largo.js --volver-primavera → Primavera 26 vuelve a $12.400/día
+ *        (el 4-dic se bajó a $6.000 mientras dura el finde largo: en la semana anterior gastó
+ *        $87.306 sin ventas). Correrlo el miércoles 9.
  *   ... --presupuesto 15000 · --presupuesto-ultimo-dia 5000
  *   ... --inicio 2026-12-05T00:00:00-0300 · --fin 2026-12-08T23:59:00-0300
  *
@@ -91,7 +94,16 @@ async function anuncios(conjuntoId) {
 }
 const pesos = (n) => `$${Number(n).toLocaleString('es-AR')}`;
 
+const PRIMAVERA = '120250570335540783';
+const PRIMAVERA_PRESUPUESTO = 12400;
+
 (async () => {
+  if (process.argv.includes('--volver-primavera')) {
+    await fbPost(PRIMAVERA, { daily_budget: PRIMAVERA_PRESUPUESTO * 100 });
+    const d = await fbGet(`${PRIMAVERA}?fields=name,daily_budget`);
+    console.log(`✓ ${d.name}: ${pesos(Number(d.daily_budget) / 100)}/día`);
+    return;
+  }
   const flags = ['aplicar', 'activar', 'ultimo-dia', 'terminar', 'programar'].filter((f) => process.argv.includes(`--${f}`));
   const crear = flags.length > 0 && !flags.includes('terminar');
 
