@@ -30,16 +30,18 @@ on:
     - cron: '0 6 */2 * *'
     # Plan mensual IA: el día 25 deja armado el plan del mes siguiente (12:00 UTC)
     - cron: '0 12 25 * *'
-    # OFERTAS FLASH PROGRAMADAS (scripts/flash-programada.js). Hoy: FINDE LARGO de
-    # verano. Arranque: viernes 4-dic 23:30 ARG, media hora antes que los anuncios
-    # (sábado 5 00:00): se prueba a las 23:33, 23:53 y 00:13 ARG. Fin: el contador
-    # vence el martes 8 23:59 ARG (02:59 UTC del miércoles 9) y se prueba a las
-    # 00:09, 00:29 y 00:49 ARG. Minutos raros a propósito: GitHub demora los crons
-    # en punto. Además lo hace Render en la primera visita al home, y la pasada de
-    # cada hora (:20) por las dudas. (Black Friday 2026 usó 26-nov y 30-nov.)
-    - cron: '33,53 2 5 12 *'
-    - cron: '13 3 5 12 *'
+    # OFERTAS FLASH PROGRAMADAS (scripts/flash-programada.js). FINDE LARGO de verano:
+    # el contador vence el martes 8 23:59 ARG (02:59 UTC del miércoles 9). NAVIDAD
+    # (~/tiendanube-tpl/revision-navidad/aplicar.cjs --programar) arranca el miércoles
+    # 9 a las 00:00 ARG: la MISMA pasada de las 00:09, 00:29 y 00:49 ARG del 9 termina
+    # el finde largo y prende Navidad (maybeAutoEnd y después maybeAutoStart). Navidad
+    # vence el domingo 20 23:59 ARG (02:59 UTC del lunes 21): se prueba a las 00:09,
+    # 00:29 y 00:49 ARG del 21. Minutos raros a propósito: GitHub demora los crons en
+    # punto. Además lo hace Render en la primera visita al home, y la pasada de cada
+    # hora (:20) por las dudas. (Black Friday 2026 usó 26-nov y 30-nov; el finde largo
+    # arrancó a mano el 3-dic.)
     - cron: '9,29,49 3 9 12 *'
+    - cron: '9,29,49 3 21 12 *'
   workflow_dispatch:
     inputs:
       job:
@@ -114,11 +116,12 @@ jobs:
             -d "{\"chat_id\":\"${{ secrets.TELEGRAM_CHAT_ID }}\",\"text\":\"BLACKS - FALLO el sync de Tiendanube (precios y stock). El panel esta mostrando datos viejos. Revisa el log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
             > /dev/null || echo "no se pudo avisar por Telegram"
 
-  # BLACK FRIDAY: prende o termina las ofertas flash a la hora (ver horarios arriba).
+  # OFERTAS PROGRAMADAS (Black Friday, finde largo, Navidad): prende o termina las
+  # ofertas flash a la hora (ver horarios arriba).
   # Si hubo cambio, relee el catálogo de Tiendanube, corrige los precios del
   # catálogo de Meta y refresca el home.
   flash-programada:
-    if: contains(fromJSON('["33,53 2 5 12 *","13 3 5 12 *","9,29,49 3 9 12 *"]'), github.event.schedule) || github.event.inputs.job == 'flash-programada'
+    if: contains(fromJSON('["9,29,49 3 9 12 *","9,29,49 3 21 12 *"]'), github.event.schedule) || github.event.inputs.job == 'flash-programada'
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}

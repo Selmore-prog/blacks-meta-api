@@ -33,3 +33,10 @@ test('sin precio fijo sigue el % de siempre, redondeado a ...99', () => {
   assert.strictEqual(promoDeVariante({ price: 25999, promotional_price: 18999 }, { id: 1, pct: 11 }, cfg), precioRedondo(18999 * 0.89));
   assert.strictEqual(promoDeVariante({ price: 25999, promotional_price: 18999 }, { id: 1, pct: 11 }, cfg), 16899);
 });
+
+test('estilos de evento: black (Black Friday) y navidad (dic-2026)', () => {
+  const { ESTILOS } = require('../src/flashSale');
+  assert.ok(ESTILOS.has('black'));
+  assert.ok(ESTILOS.has('navidad'));
+  assert.ok(!ESTILOS.has('cualquiera'));
+});

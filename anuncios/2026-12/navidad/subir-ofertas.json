@@ -1,0 +1,99 @@
+{
+  "adset": "120251776022310783",
+  "piezas": [
+    {
+      "nombre": "N1 · Jean · $39.999",
+      "tipo": "imagen",
+      "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/45/01-jean_45.jpg",
+      "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/01-jean_916.jpg",
+      "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/01-jean_11.jpg",
+      "titulo": "Jean clásico recto — $39.999",
+      "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis y 6 cuotas",
+      "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+      "texto_feed": "NAVIDAD BLACKS 🎄 El jean clásico recto que más vendemos a $39.999, y a $35.999 pagando por transferencia. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Hasta el domingo 20.",
+      "texto_vertical": "NAVIDAD BLACKS 🎄 Jean clásico recto a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas. Hasta el domingo 20."
+    },
+    {
+      "nombre": "N2 · Regalo · Jean + chomba",
+      "tipo": "imagen",
+      "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/45/02-regalo-jean-chomba_45.jpg",
+      "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/02-regalo-jean-chomba_916.jpg",
+      "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/02-regalo-jean-chomba_11.jpg",
+      "titulo": "Jean $39.999 + chomba $30.999",
+      "descripcion": "Los dos: envío gratis y 6 cuotas sin interés",
+      "url": "https://blacksindumentaria.com.ar/#js-flash-sale",
+      "texto_feed": "¿No sabés qué regalar? 🎁 El jean clásico recto a $39.999 y la chomba micropiqué a $30.999: llevando los dos tenés envío gratis y 6 cuotas sin interés. 10% menos pagando por transferencia. Ofertas de Navidad sólo online, hasta el domingo 20.",
+      "texto_vertical": "Regalo resuelto 🎁 Jean $39.999 + chomba $30.999. Los dos: envío gratis y 6 cuotas. Hasta el domingo 20."
+    },
+    {
+      "nombre": "N3 · Chomba · $30.999",
+      "tipo": "imagen",
+      "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/45/03-chomba_45.jpg",
+      "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/03-chomba_916.jpg",
+      "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/03-chomba_11.jpg",
+      "titulo": "Chomba micropiqué — $30.999",
+      "descripcion": "$27.899 por transferencia · Hasta el domingo 20",
+      "url": "https://blacksindumentaria.com.ar/productos/chomba-micropique-pampero/",
+      "texto_feed": "NAVIDAD BLACKS 🎄 La chomba micropiqué de Pampero a $30.999, y a $27.899 pagando por transferencia. Del S al XXXL y en 4 colores: un regalo que se usa todos los días. Sólo en la tienda online, hasta el domingo 20.",
+      "texto_vertical": "NAVIDAD BLACKS 🎄 Chomba micropiqué a $30.999 ($27.899 por transferencia). Hasta el domingo 20."
+    },
+    {
+      "nombre": "N5 · Bermuda · $29.999",
+      "tipo": "imagen",
+      "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/45/05-bermuda_45.jpg",
+      "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/05-bermuda_916.jpg",
+      "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/05-bermuda_11.jpg",
+      "titulo": "Bermuda cargo Cazador — $29.999",
+      "descripcion": "$26.999 por transferencia · Hasta el domingo 20",
+      "url": "https://blacksindumentaria.com.ar/productos/bermuda-cargo-cazador-gurre/",
+      "texto_feed": "Regalos de verano 🎄 La bermuda cargo Cazador de Gurre a $29.999, y a $26.999 pagando por transferencia. En azul, beige y negro. Ofertas de Navidad sólo online, hasta el domingo 20.",
+      "texto_vertical": "Regalos de verano 🎄 Bermuda cargo Cazador a $29.999 ($26.999 por transferencia). Hasta el domingo 20."
+    },
+    {
+      "nombre": "N4 · Carrusel · Regalos de Navidad",
+      "tipo": "carrusel",
+      "url": "https://blacksindumentaria.com.ar/#js-flash-sale",
+      "cta": "SHOP_NOW",
+      "ordenar_por_rendimiento": true,
+      "texto_feed": "NAVIDAD BLACKS 🎄 Los más vendidos con precio para regalar, hasta el domingo 20: jean $39.999, chomba $30.999, pack x2 remeras $37.999, bermuda $29.999, alpargatas $26.999 y remera $19.999. 10% menos por transferencia y hasta 6 cuotas sin interés.",
+      "tarjetas": [
+        {
+          "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/01-jean_11.jpg",
+          "titulo": "Jean clásico — $39.999",
+          "descripcion": "$35.999 por transferencia",
+          "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/"
+        },
+        {
+          "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/03-chomba_11.jpg",
+          "titulo": "Chomba micropiqué — $30.999",
+          "descripcion": "$27.899 por transferencia",
+          "url": "https://blacksindumentaria.com.ar/productos/chomba-micropique-pampero/"
+        },
+        {
+          "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/04-pack-remeras_11.jpg",
+          "titulo": "Pack x2 remeras — $37.999",
+          "descripcion": "$34.199 por transferencia",
+          "url": "https://blacksindumentaria.com.ar/productos/pack-x2-remera-lisa-algodon-pampero/"
+        },
+        {
+          "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/05-bermuda_11.jpg",
+          "titulo": "Bermuda Cazador — $29.999",
+          "descripcion": "$26.999 por transferencia",
+          "url": "https://blacksindumentaria.com.ar/productos/bermuda-cargo-cazador-gurre/"
+        },
+        {
+          "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/06-alpargatas_11.jpg",
+          "titulo": "Alpargatas Rueda — $26.999",
+          "descripcion": "$24.299 por transferencia",
+          "url": "https://blacksindumentaria.com.ar/productos/alpargatas-rueda-yute-clasica-argentina-original-lbbwl/"
+        },
+        {
+          "imagen": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/07-remera_11.jpg",
+          "titulo": "Remera de algodón — $19.999",
+          "descripcion": "$17.999 por transferencia",
+          "url": "https://blacksindumentaria.com.ar/productos/remera-lisa-algodon-pampero/"
+        }
+      ]
+    }
+  ]
+}

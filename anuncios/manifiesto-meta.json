@@ -700,6 +700,101 @@
       "descuento": 21,
       "precio_transferencia": 35999,
       "envio_gratis": true
+    },
+    {
+      "ad_id": "120251776053670783",
+      "nombre": "N1 · Jean · $39.999 (Navidad)",
+      "productos": [
+        298859922,
+        298859922
+      ],
+      "precio": 39999,
+      "descuento": 21,
+      "precio_transferencia": 35999,
+      "envio_gratis": true
+    },
+    {
+      "ad_id": "120251776058620783",
+      "nombre": "N2 · Regalo · Jean + chomba (Navidad)",
+      "productos": [
+        298859922,
+        203561925
+      ],
+      "tarjetas": [
+        {
+          "producto": 298859922,
+          "precio": 39999
+        },
+        {
+          "producto": 203561925,
+          "precio": 30999
+        }
+      ],
+      "envio_gratis": true
+    },
+    {
+      "ad_id": "120251776061740783",
+      "nombre": "N3 · Chomba · $30.999 (Navidad)",
+      "productos": [
+        203561925
+      ],
+      "precio": 30999,
+      "descuento": 22,
+      "precio_transferencia": 27899
+    },
+    {
+      "ad_id": "120251776065650783",
+      "nombre": "N5 · Bermuda · $29.999 (Navidad)",
+      "productos": [
+        260499993
+      ],
+      "precio": 29999,
+      "descuento": 33,
+      "precio_transferencia": 26999
+    },
+    {
+      "ad_id": "120251776073130783",
+      "nombre": "N4 · Carrusel · Regalos de Navidad (Navidad)",
+      "productos": [
+        298859922,
+        203561925,
+        353824358,
+        260499993,
+        354993720,
+        136305274
+      ],
+      "tarjetas": [
+        {
+          "producto": 298859922,
+          "precio": 39999,
+          "descuento": 21
+        },
+        {
+          "producto": 203561925,
+          "precio": 30999,
+          "descuento": 22
+        },
+        {
+          "producto": 353824358,
+          "precio": 37999,
+          "descuento": 26
+        },
+        {
+          "producto": 260499993,
+          "precio": 29999,
+          "descuento": 33
+        },
+        {
+          "producto": 354993720,
+          "precio": 26999,
+          "descuento": 27
+        },
+        {
+          "producto": 136305274,
+          "precio": 19999,
+          "descuento": 44
+        }
+      ]
     }
   ]
 }

@@ -54,7 +54,8 @@ const DEFAULT = {
   discount_base: 'current',
   accent: '#111111',      // color de las pastillas del contador en el theme
   // Presentación de un evento (Black Friday, nov-2026): 'black' = la sección
-  // va en negro con el título grande (home-flash-sale.tpl). null = la de siempre.
+  // va en negro con el título grande (home-flash-sale.tpl). 'navidad' (dic-2026)
+  // = el mismo armado en verde pino con detalles dorados. null = la de siempre.
   estilo: null,
   badge: null,            // texto del chip de arriba (null = "OFERTA RELÁMPAGO")
   despues: null,          // config de la oferta que vuelve sola cuando ésta termina (ver _end)
@@ -146,7 +147,7 @@ const precioFijo = (v) => {
   const n = Number(v);
   return Number.isFinite(n) && n >= 100 ? Math.round(n * 100) / 100 : null;
 };
-const ESTILOS = new Set(['black']);
+const ESTILOS = new Set(['black', 'navidad']);
 
 /* Precio de oferta de UNA variante, o null si no hay que tocarla.
    - Con `precio` fijo en el ítem: ese número, salvo que la variante ya muestre
@@ -846,4 +847,4 @@ async function getBlock() {
 
 function invalidate() { cache = { block: null, at: 0 }; }
 
-module.exports = { precioRedondo, promoDeVariante, addItems, editItem, programar, cancelarProgramada, maybeAutoStart, getConfig, getConfigDetailed, saveConfig, search, activate, end, maybeAutoEnd, getBlock, invalidate };
+module.exports = { ESTILOS, precioRedondo, promoDeVariante, addItems, editItem, programar, cancelarProgramada, maybeAutoStart, getConfig, getConfigDetailed, saveConfig, search, activate, end, maybeAutoEnd, getBlock, invalidate };
