@@ -83,11 +83,24 @@ async function asegurarAccion({ crear = true } = {}) {
   return { rn: res, id: res.split('/').pop() };
 }
 
+/* Tiendanube guarda la URL de entrada cortada en 255 caracteres. Google pega el gclid
+   al final, así que en las fichas con nombre largo queda trunco (Google lo rechaza
+   como INVALID_GCLID). El último parámetro de una URL de 255 no es confiable. */
+const LARGO_TIENDANUBE = 255;
+
 /** Saca el identificador de clic de Google de la URL de entrada (gclid manda sobre gbraid/wbraid). */
 function clickDe(landing) {
+  const completos = new Map();
+  for (const url of String(landing || '').split(/\s+/).filter(Boolean)) {
+    const params = [...url.matchAll(/[?&](gclid|gbraid|wbraid)=([^&#]*)/g)];
+    params.forEach((m, i) => {
+      const ultimo = i === params.length - 1 && url.endsWith(m[0]);
+      if (ultimo && url.length >= LARGO_TIENDANUBE) return;
+      if (m[2] && !completos.has(m[1])) completos.set(m[1], decodeURIComponent(m[2]));
+    });
+  }
   for (const tipo of ['gclid', 'gbraid', 'wbraid']) {
-    const m = String(landing || '').match(new RegExp(`[?&]${tipo}=([^&\\s#]+)`));
-    if (m) return { tipo, id: decodeURIComponent(m[1]) };
+    if (completos.has(tipo)) return { tipo, id: completos.get(tipo) };
   }
   return null;
 }
@@ -132,7 +145,7 @@ async function revisarEnvios() {
       if (!error && (estadoEnvio === 'FAILED' || estadoEnvio === 'REQUEST_STATUS_UNKNOWN')) error = estadoEnvio;
       let estado = 'subida';
       if (error && !YA_ESTABA.test(error)) estado = REINTENTAR.test(error) && p.intentos < MAX_INTENTOS ? 'reintentar' : (error === estadoEnvio && p.intentos < MAX_INTENTOS ? 'reintentar' : 'rechazada');
-      cuenta[estado === 'subida' ? 'subidas' : estado]++;
+      cuenta[{ subida: 'subidas', reintentar: 'reintentar', rechazada: 'rechazadas' }[estado]]++;
       await pool.query('UPDATE google_conversiones SET estado = $2, error = $3, actualizado_at = now() WHERE order_id = $1', [p.order_id, estado, error]);
     }
     resumen.push({ envio: envio.request_id, estado: estadoEnvio, ...cuenta });
@@ -150,16 +163,20 @@ async function subirVentas({ dias = 90, validar = false } = {}) {
 
   const { rows } = await pool.query(`
     SELECT o.id::text AS order_id, o.total, COALESCE(o.paid_at, o.created_at) AS cuando,
-           COALESCE(o.raw->'customer_visit'->>'landing_page', '') || ' ' || COALESCE(o.landing_url, '') AS landing
+           COALESCE(o.raw->'customer_visit'->>'landing_page', '') || ' ' || COALESCE(o.landing_url, '') AS landing,
+           g.estado AS estado_previo, g.click_id AS click_previo
       FROM orders_cache o
       LEFT JOIN google_conversiones g ON g.order_id = o.id::text
      WHERE o.payment_status = 'paid' AND o.status <> 'cancelled'
        AND o.created_at >= now() - ($1::int * interval '1 day')
-       AND (g.order_id IS NULL OR g.estado = 'reintentar')
+       AND (g.order_id IS NULL OR g.estado = 'reintentar'
+            OR (g.estado = 'rechazada' AND g.error LIKE '%INVALID_GCLID%'))
      ORDER BY o.created_at
      LIMIT 2000`, [dias]);
 
-  const pendientes = rows.map((r) => ({ ...r, click: clickDe(r.landing) })).filter((r) => r.click);
+  // Un clic rechazado por inválido sólo se vuelve a mandar con otro identificador.
+  const pendientes = rows.map((r) => ({ ...r, click: clickDe(r.landing) }))
+    .filter((r) => r.click && !(r.estado_previo === 'rechazada' && r.click.id === r.click_previo));
   const base = { ok: true, validar, accion: accion.id, revisados };
   if (!pendientes.length) return { ...base, enviadas: 0 };
 
