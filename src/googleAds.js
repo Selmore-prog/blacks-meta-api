@@ -155,6 +155,61 @@ async function mutate(operations, { validateOnly = false } = {}) {
   return data.mutateOperationResponses || [];
 }
 
+/* DATA MANAGER API — por dónde se suben hoy las ventas atadas a un clic.
+ * Probado el 9-dic-2026: ConversionUploadService.UploadClickConversions responde
+ * CUSTOMER_NOT_ALLOWLISTED_FOR_THIS_FEATURE ("las integraciones nuevas tienen que
+ * usar la Data Manager API"). La Data Manager API no usa developer token: va con
+ * el mismo usuario OAuth, pero el refresh token tiene que incluir el permiso
+ * https://www.googleapis.com/auth/datamanager (scripts/google-ads-token.js ya lo
+ * pide) y la API "Data Manager API" tiene que estar habilitada en el proyecto de
+ * Google Cloud del cliente OAuth. Es asíncrona: ingest devuelve un requestId y el
+ * resultado por pedido se lee después con requestStatus:retrieve.
+ * Ver src/googleConversiones.js. */
+const DATA_MANAGER = 'https://datamanager.googleapis.com/v1';
+
+async function dataManager(method, path, body) {
+  const res = await fetch(`${DATA_MANAGER}${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = data.error || {};
+    const motivo = ((e.details || []).find((d) => d.reason) || {}).reason || '';
+    if (motivo === 'ACCESS_TOKEN_SCOPE_INSUFFICIENT') {
+      const err = new Error('Falta autorizar la Data Manager API: hay que volver a generar el refresh token con node scripts/google-ads-token.js (pide el permiso datamanager) y reemplazar GOOGLE_ADS_REFRESH_TOKEN en .env y en Render.');
+      err.code = 'SIN_PERMISO';
+      throw err;
+    }
+    if (motivo === 'SERVICE_DISABLED' || /has not been used|is disabled/i.test(e.message || '')) {
+      const err = new Error('La "Data Manager API" no está habilitada en el proyecto de Google Cloud del cliente OAuth (APIs y servicios > Biblioteca).');
+      err.code = 'API_APAGADA';
+      throw err;
+    }
+    const violaciones = (e.details || []).flatMap((d) => d.fieldViolations || []).map((v) => `${v.field}: ${v.description}`);
+    throw new Error(`Data Manager API (${res.status}): ${e.message || ''}${violaciones.length ? ` · ${violaciones.slice(0, 5).join(' · ')}` : ''}`);
+  }
+  return data;
+}
+
+/** Manda eventos de conversión (máx. 2000) a una acción de conversión de tipo UPLOAD_CLICKS. */
+async function ingestEvents({ conversionActionId, events, validateOnly = false }) {
+  return dataManager('POST', '/events:ingest', {
+    destinations: [{
+      operatingAccount: { accountType: 'GOOGLE_ADS', accountId: config.googleAds.customerId },
+      productDestinationId: String(conversionActionId),
+    }],
+    events,
+    validateOnly,
+  });
+}
+
+/** Resultado de un envío: requestStatusPerDestination[].{requestStatus, errorInfo.errorCounts[].recordIndices}. */
+async function requestStatus(requestId) {
+  return dataManager('GET', `/requestStatus:retrieve?requestId=${encodeURIComponent(requestId)}`);
+}
+
 // Los importes vienen en "micros": 1.000.000 de micros = 1 peso.
 const money = (micros) => Math.round((Number(micros || 0) / 1e6) * 100) / 100;
 const pct = (v) => Math.round((Number(v || 0) * 100) * 10) / 10;
@@ -303,6 +358,6 @@ async function adsReport({ current, previous } = {}) {
 }
 
 module.exports = {
-  isEnabled, missingConfig, adsReport, campaignSpend, searchTerms, productSpend, gaql, mutate,
+  isEnabled, missingConfig, adsReport, campaignSpend, searchTerms, productSpend, gaql, mutate, ingestEvents, requestStatus,
   API_VERSION,
 };

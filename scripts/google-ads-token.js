@@ -16,26 +16,37 @@
  *
  * ANTES DE CORRERLO, en https://console.cloud.google.com:
  *   1. APIs y servicios > Biblioteca: buscá "Google Ads API" y habilitala.
+ *      Buscá también "Data Manager API" y habilitala (la usa la subida de ventas).
  *   2. APIs y servicios > Pantalla de consentimiento OAuth: tipo "Externo",
- *      agregá tu mail como usuario de prueba y agregá el permiso
- *      https://www.googleapis.com/auth/adwords
+ *      agregá tu mail como usuario de prueba y agregá los permisos
+ *      https://www.googleapis.com/auth/adwords y
+ *      https://www.googleapis.com/auth/datamanager
  *   3. APIs y servicios > Credenciales > Crear credenciales > ID de cliente
  *      de OAuth > tipo "Aplicación de escritorio". Copiá el ID y el secreto.
  *      (El tipo "Aplicación de escritorio" es el que permite el loopback; si
  *      elegís "Aplicación web" vas a tener que registrar la URL a mano.)
  *
  * USO:
- *   node scripts/google-ads-token.js
+ *   node scripts/google-ads-token.js            → muestra las líneas para pegar
+ *   node scripts/google-ads-token.js --guardar  → además reemplaza GOOGLE_ADS_REFRESH_TOKEN en .env
+ *                                                 (en Render hay que pegarlo a mano igual)
  *
  * El token que sale es una credencial: va en .env y en las variables de
  * Render. No lo pegues en un chat ni lo subas al repositorio.
  * ========================================================================= */
+require('dotenv').config({ quiet: true }); // toma el client id/secret de .env si ya están
+const fs = require('fs');
+const path = require('path');
 const readline = require('readline');
 const http = require('http');
 const crypto = require('crypto');
 const { exec } = require('child_process');
 
-const SCOPE = 'https://www.googleapis.com/auth/adwords';
+// adwords = leer y cambiar campañas · datamanager = subir las ventas reales atadas
+// al clic (src/googleConversiones.js). Desde el 9-dic-2026 se piden los dos: si
+// el token se generó sólo con adwords, la subida de ventas responde
+// ACCESS_TOKEN_SCOPE_INSUFFICIENT.
+const SCOPE = 'https://www.googleapis.com/auth/adwords https://www.googleapis.com/auth/datamanager';
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const ask = (q) => new Promise((resolve) => rl.question(q, (a) => resolve(a.trim())));
@@ -123,5 +134,19 @@ function abrirNavegador(url) {
   console.log('GOOGLE_ADS_DEVELOPER_TOKEN=(el del API Center de la cuenta administradora)');
   console.log('GOOGLE_ADS_CUSTOMER_ID=(los 10 dígitos de la cuenta, sin guiones)');
   console.log('GOOGLE_ADS_LOGIN_CUSTOMER_ID=(sólo si la manejás desde una cuenta administradora)\n');
+  console.log(`Permisos concedidos: ${data.scope || '(Google no los informó)'}`);
+  if (!String(data.scope || '').includes('datamanager')) {
+    console.log('⚠️  Falta el permiso datamanager: la subida de ventas no va a andar. Revisá que la "Data Manager API" esté habilitada y que hayas tildado todos los permisos.');
+  }
+  if (process.argv.includes('--guardar')) {
+    const envPath = path.join(__dirname, '..', '.env');
+    const actual = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
+    const linea = `GOOGLE_ADS_REFRESH_TOKEN=${data.refresh_token}`;
+    const nuevo = /^GOOGLE_ADS_REFRESH_TOKEN=.*$/m.test(actual)
+      ? actual.replace(/^GOOGLE_ADS_REFRESH_TOKEN=.*$/m, linea)
+      : `${actual.replace(/\n?$/, '\n')}${linea}\n`;
+    fs.writeFileSync(envPath, nuevo);
+    console.log('✔ .env actualizado. Falta pegar el mismo valor en Render (Environment > GOOGLE_ADS_REFRESH_TOKEN).\n');
+  }
   rl.close();
 })().catch((e) => { console.error('\n' + e.message); process.exit(1); });

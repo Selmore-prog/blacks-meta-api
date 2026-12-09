@@ -661,6 +661,19 @@ app.post('/api/cron/sync-orders', authCron, wrap(async (req, res) => {
   res.json({ ok: true, ...r });
 }));
 
+// Ventas pagas que entraron por Google → Google Ads (src/googleConversiones.js).
+// Corre después del sync de pedidos de la mañana. Si falta el permiso de la Data
+// Manager API responde 200 con ok:false y el motivo, para que el cron no se marque
+// como roto por algo que se arregla autorizando una vez.
+app.post('/api/cron/google-conversiones', authCron, wrap(async (req, res) => {
+  const gc = require('./googleConversiones');
+  try {
+    res.json(await gc.subirVentas({ dias: Number((req.body || {}).dias) || 90 }));
+  } catch (e) {
+    res.json({ ok: false, motivo: e.message, codigo: e.code || null });
+  }
+}));
+
 // Consumo de imágenes IA del mes (estimado en USD) + proyección a fin de mes.
 /* Modelo de imagen elegido desde el panel (calidad vs. costo por pieza). */
 /* Mejorar con IA lo que el dueño escribió para una pieza: lo pasa de "carrusel de la

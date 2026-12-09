@@ -173,6 +173,17 @@ jobs:
       # (facturación, conversión, clientes). Incremental por fecha de modificación,
       # así también entran los pedidos que se pagaron o se cancelaron después.
       - run: npm run sync:orders
+      # Con los pedidos del día ya en orders_cache, las ventas que entraron por un
+      # anuncio de Google (gclid en la URL de entrada) se suben a Google Ads: sin esto
+      # Google no ve la mayoría de las ventas y la PMax puja a ciegas (9-dic-2026).
+      # Corre en Render porque ahí están las credenciales de Google Ads.
+      - name: Subir ventas de Google a Google Ads
+        run: |
+          curl -sf --retry 3 --retry-all-errors --retry-delay 15 --max-time 180 -X POST \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            "${{ secrets.PUBLIC_BASE_URL }}/api/cron/google-conversiones" \
+            || echo "no se pudieron subir las ventas a Google Ads (se reintenta mañana)"
       # Con el stock fresco en el cache, corrige la disponibilidad del catálogo de
       # Meta (variantes que figuran sin stock pero tienen, y al revés) para que los
       # anuncios dinámicos muestren los productos correctos. Best-effort: si falla,
