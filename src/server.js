@@ -41,6 +41,7 @@ const navAssets = require('./navAssets');
 const benefits = require('./benefits');
 const precioVista = require('./precioVista');
 const equivalenteMinorista = require('./equivalenteMinorista');
+const feedChatgpt = require('./feedChatgpt');
 const metaPausa = require('./metaPausa');
 const homeBlocksAssets = require('./homeBlocksAssets');
 const homePlan = require('./homePlan');
@@ -111,6 +112,9 @@ app.use(async (req, res, next) => {
     // Página "Más vendidos" de la tienda: lo más vendido en 30 días. Sólo
     // lectura, las mismas tarjetas que el riel del home (nombre, foto, precio).
     '/api/mas-vendidos',
+    // Archivo de productos que lee ChatGPT. Sólo lectura: lo mismo que ya se ve
+    // en cada ficha (nombre, foto, precio y si hay stock, sin las cantidades).
+    '/feeds/chatgpt-productos.csv',
     // Portal del equipo: la pantalla de ingreso y su hoja de estilos. No exponen
     // nada — son el formulario de login y CSS. Ver src/teamPortal.js.
     '/equipo.html', '/equipo.js', '/works-panel.js', '/dashboard.css', '/api/team/login', '/api/team/user-login'];
@@ -1852,6 +1856,27 @@ app.get('/api/minorista', publicGetCors, wrap(async (req, res) => {
   });
   res.setHeader('Cache-Control', 'public, max-age=600, stale-while-revalidate=3600');
   res.json(data);
+}));
+
+/* ARCHIVO DE PRODUCTOS PARA CHATGPT (dic-2026). La dirección se pega una vez en
+   ChatGPT → Productos → "Usar una URL alojada". Si no hay datos confiables
+   contesta 503, NUNCA un archivo vacío: cada lectura reemplaza el catálogo
+   entero. Ver src/feedChatgpt.js. */
+app.get('/feeds/chatgpt-productos.csv', wrap(async (req, res) => {
+  let feed;
+  try {
+    feed = await feedChatgpt.obtener();
+  } catch (e) {
+    console.error('[feed-chatgpt]', e.message);
+    res.setHeader('Retry-After', '600');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(503).type('text/plain').send('Archivo no disponible por el momento.');
+  }
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'inline; filename="chatgpt-productos.csv"');
+  res.setHeader('Cache-Control', 'public, max-age=600');
+  res.setHeader('Last-Modified', new Date(feed.at).toUTCString());
+  res.send(feed.csv);
 }));
 
 // Panel del dueño: categorías, opciones y precio de cada producto.
