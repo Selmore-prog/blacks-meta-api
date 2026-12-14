@@ -141,6 +141,40 @@
       "productos": [
         298859922
       ]
+    },
+    {
+      "clave": "09-jean-puesto",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/nuevas 4.5/jean-vaquero.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/nuevas 9.16/jean vaquero.png",
+      "posicion": "arriba",
+      "recorte": 0.5,
+      "titular": "JEAN CLÁSICO RECTO",
+      "bajada": "Del 40 al 54 · 5 colores",
+      "lista": 50999,
+      "precio": 39999,
+      "beneficio": "$35.999 por transferencia|Llevá 2: envío gratis y 6 cuotas",
+      "productos": [
+        298859922
+      ]
+    },
+    {
+      "clave": "10-talle",
+      "estilo": "tarjeta",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/rem-vaq.4.5.png",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/rem+vaq 9.16.png",
+      "recorte": 0.5,
+      "kicker": "¿Dudás con el talle?",
+      "titular": "Jean clásico recto",
+      "bajada": "Del 40 al 54 · 5 colores",
+      "lista": 50999,
+      "precio": 39999,
+      "beneficio": "Tiene 30 días para cambiarlo|$35.999 por transferencia",
+      "productos": [
+        298859922
+      ],
+      "posicion": "abajo",
+      "posicion_916": "arriba",
+      "recorte_916": 0.35
     }
   ],
   "banners": [
