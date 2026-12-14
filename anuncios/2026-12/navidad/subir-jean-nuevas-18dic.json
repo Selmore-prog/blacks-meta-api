@@ -1,0 +1,48 @@
+{
+ "_que_es": "Desde el viernes 18-dic: el interior tarda 2 a 4 días hábiles, así que 'llega para Navidad' queda sólo para AMBA (despacho en el día comprando antes de las 13). Aplicar: node scripts/subir-anuncios.js anuncios/2026-12/navidad/subir-jean-nuevas-18dic.json --actualizar",
+ "adset": "120251776022310783",
+ "piezas": [
+  {
+   "nombre": "N6 · Video · Jean puesto",
+   "tipo": "video",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_45.mp4",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_916.mp4",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_11.mp4",
+   "portada_feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_45.jpg",
+   "portada_vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_916.jpg",
+   "portada_cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "En AMBA llega para Navidad · $35.999 por transferencia",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "NAVIDAD BLACKS 🎄 El jean clásico recto que más vendemos, a $39.999 ($35.999 pagando por transferencia). Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Llevando 2 tenés envío gratis y 6 cuotas sin interés. En AMBA todavía llega para Navidad 🎁",
+   "texto_vertical": "NAVIDAD BLACKS 🎄 Jean clásico recto a $39.999 ($35.999 por transferencia). Del 40 al 54, en 5 colores. En AMBA todavía llega para Navidad 🎁"
+  },
+  {
+   "nombre": "N7 · Regalo · ¿Dudás con el talle?",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/45/10-talle_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/10-talle_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/10-talle_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "En AMBA llega para Navidad · 30 días para cambiarlo",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "¿Le querés regalar un jean y no sabés su talle? 🎁 En la página tenés la guía de talles, y si no le va, tiene 30 días para cambiarlo (sin uso). Jean clásico recto a $39.999, $35.999 por transferencia. Del 40 al 54 y en 5 colores. En AMBA todavía llega para Navidad.",
+   "texto_vertical": "¿No sabés su talle? 🎁 Tiene 30 días para cambiarlo. Jean clásico recto a $39.999. En AMBA todavía llega para Navidad."
+  },
+  {
+   "nombre": "N9 · Jean puesto · foto",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/45/09-jean-puesto_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/09-jean-puesto_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/09-jean-puesto_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "En AMBA llega para Navidad · Llevá 2: envío gratis",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "NAVIDAD BLACKS 🎄 El clásico recto de siempre: tela firme, 100% algodón y hecho en Argentina. Del 40 al 54 y en 5 colores, a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas sin interés. En AMBA todavía llega para Navidad 🎁",
+   "texto_vertical": "NAVIDAD BLACKS 🎄 El clásico recto a $39.999. Del 40 al 54, 5 colores. En AMBA todavía llega para Navidad 🎁"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_que_es": "14-dic: tres piezas NUEVAS del jean para Navidad, cada una con un concepto distinto (Meta agrupa las parecidas). Se subieron EN PAUSA; prender con OK.",
+ "_que_es": "14-dic: tres piezas NUEVAS del jean para Navidad, cada una con un concepto distinto (Meta agrupa las parecidas). Texto 'llega para Navidad' válido para todo el país hasta el jueves 17 (AMBA despacha en el día comprando antes de las 13; interior 2 a 4 días hábiles). El viernes 18 00:05 pasa a subir-jean-nuevas-18dic.json (sólo AMBA) con --actualizar.",
  "adset": "120251776022310783",
  "piezas": [
   {
@@ -12,11 +12,11 @@
    "portada_vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_916.jpg",
    "portada_cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/video/n6-video-jean_11.jpg",
    "titulo": "Jean clásico recto — $39.999",
-   "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis y 6 cuotas",
+   "descripcion": "Llega para Navidad · $35.999 por transferencia",
    "cta": "SHOP_NOW",
    "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
-   "texto_feed": "NAVIDAD BLACKS 🎄 El jean clásico recto que más vendemos, a $39.999 ($35.999 pagando por transferencia). Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Hasta el domingo 20.",
-   "texto_vertical": "NAVIDAD BLACKS 🎄 Jean clásico recto a $39.999 ($35.999 por transferencia). Del 40 al 54, en 5 colores. Hasta el domingo 20."
+   "texto_feed": "NAVIDAD BLACKS 🎄 El jean clásico recto que más vendemos, a $39.999 ($35.999 pagando por transferencia). Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Comprás ahora y llega para Navidad 🎁",
+   "texto_vertical": "NAVIDAD BLACKS 🎄 Jean clásico recto a $39.999 ($35.999 por transferencia). Del 40 al 54, en 5 colores. Llega para Navidad 🎁"
   },
   {
    "nombre": "N7 · Regalo · ¿Dudás con el talle?",
@@ -25,11 +25,11 @@
    "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/10-talle_916.jpg",
    "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/10-talle_11.jpg",
    "titulo": "Jean clásico recto — $39.999",
-   "descripcion": "Guía de talles en la página · 30 días para cambiarlo",
+   "descripcion": "Llega para Navidad · 30 días para cambiarlo",
    "cta": "SHOP_NOW",
    "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
-   "texto_feed": "¿Le querés regalar un jean y no sabés su talle? 🎁 En la página tenés la guía de talles, y si no le va, tiene 30 días para cambiarlo (sin uso). Jean clásico recto a $39.999, $35.999 por transferencia. Del 40 al 54 y en 5 colores. Precio de Navidad hasta el domingo 20.",
-   "texto_vertical": "¿No sabés su talle? 🎁 Tiene 30 días para cambiarlo. Jean clásico recto a $39.999. Hasta el domingo 20."
+   "texto_feed": "¿Le querés regalar un jean y no sabés su talle? 🎁 En la página tenés la guía de talles, y si no le va, tiene 30 días para cambiarlo (sin uso). Jean clásico recto a $39.999, $35.999 por transferencia. Del 40 al 54 y en 5 colores. Comprás ahora y llega para Navidad.",
+   "texto_vertical": "¿No sabés su talle? 🎁 Tiene 30 días para cambiarlo. Jean clásico recto a $39.999, y llega para Navidad."
   },
   {
    "nombre": "N9 · Jean puesto · foto",
@@ -38,11 +38,11 @@
    "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/916/09-jean-puesto_916.jpg",
    "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad/11/09-jean-puesto_11.jpg",
    "titulo": "Jean clásico recto — $39.999",
-   "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis y 6 cuotas",
+   "descripcion": "Llega para Navidad · Llevá 2: envío gratis",
    "cta": "SHOP_NOW",
    "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
-   "texto_feed": "NAVIDAD BLACKS 🎄 El clásico recto de siempre: tela firme, 100% algodón y hecho en Argentina. Del 40 al 54 y en 5 colores, a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas sin interés. Hasta el domingo 20.",
-   "texto_vertical": "NAVIDAD BLACKS 🎄 El clásico recto a $39.999. Del 40 al 54, 5 colores. Llevando 2, envío gratis. Hasta el domingo 20."
+   "texto_feed": "NAVIDAD BLACKS 🎄 El clásico recto de siempre: tela firme, 100% algodón y hecho en Argentina. Del 40 al 54 y en 5 colores, a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas sin interés. Comprás ahora y llega para Navidad 🎁",
+   "texto_vertical": "NAVIDAD BLACKS 🎄 El clásico recto a $39.999. Del 40 al 54, 5 colores. Llega para Navidad 🎁"
   }
  ]
 }
