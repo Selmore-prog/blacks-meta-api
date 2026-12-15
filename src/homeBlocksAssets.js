@@ -848,9 +848,10 @@ a.hb-vf-mini:hover { transform: translateY(-2px); }
   position: absolute; z-index: 2; right: 7px; bottom: 1px; pointer-events: none;
   font-size: 46px; font-weight: 900; line-height: .9; letter-spacing: -.05em;
   color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.95); text-shadow: 0 2px 14px rgba(0,0,0,.18);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(0,0,0,.16));
 }
 /* Sobre la foto de catálogo (fondo blanco) el número blanco no se ve. */
-.hb-vf--catalogo .hb-vf-num { -webkit-text-stroke-color: var(--hb-accent); text-shadow: none; }
+.hb-vf--catalogo .hb-vf-num { -webkit-text-stroke-color: var(--hb-accent); text-shadow: none; filter: none; }
 .hb-vf-pie { padding: 10px 4px 0; display: grid; gap: 3px; }
 .hb-vf-kick { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--hb-accent); }
 .hb-t-acento .hb-vf-kick { color: currentColor; }
