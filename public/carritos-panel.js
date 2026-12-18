@@ -15,6 +15,10 @@
  *   que se conecta con el botón de "Ajustes de envío". Lo anterior no lo tiene.
  * - Compras: pedidos de Tiendanube hasta 7 días después del aviso, del mismo
  *   carrito o de la misma persona (email o celular).
+ * - Lo que respondió cada uno (dic-2026): el mismo webhook del Worker recibe
+ *   los mensajes que entran al WhatsApp minorista y guarda los de quien tuvo un
+ *   aviso en los últimos 7 días. Kommo no da el texto por su API (sólo un id).
+ *   Lo que contesta el equipo desde Kommo no llega: sigue estando sólo allá.
  *
  * Los ajustes (horario de envío, 2º aviso, aviso de pago rechazado, mensaje por
  * etapa) viven en el KV del Worker: el cron los lee en cada corrida.
@@ -530,6 +534,74 @@ function crTablaEtapas(filas) {
   </div>`;
 }
 
+/* ----------------------------- lo que respondieron ----------------------------- */
+const CR_TIPO_RESP = { boton: 'tocó el botón', reaccion: 'reaccionó' };
+const CR_RESP_MAX = 40;
+
+function crMsg(r) {
+  const etiqueta = CR_TIPO_RESP[r.tipo];
+  return `<div class="cr-msg">
+    <div class="cr-msg-txt">${esc(r.texto || '')}</div>
+    <span class="cr-msg-hora">${etiqueta ? `${esc(etiqueta)} · ` : ''}${esc(crFechaHora(r.ts))}</span>
+  </div>`;
+}
+
+function crRespuestas(d) {
+  const wh = (d.estado && d.estado.webhook) || {};
+  const respondieron = d.mensajes.filter((m) => m.respondio);
+  if (!respondieron.length) return '';
+  const head = panelHead('Lo que respondieron',
+    'Lo que escribió cada persona después del aviso, tal cual llegó al WhatsApp minorista, para no tener que abrir Kommo. Lo guarda el Worker de Cloudflare con su propio webhook de WhatsApp: Kommo no deja leer el texto de los mensajes por su API. Lo que le contestó el equipo no está acá: WhatsApp sólo nos pasa lo que entra, así que la charla completa sigue en Kommo. Los audios y fotos figuran como [Audio] / [Foto], con su epígrafe si tienen.');
+
+  if (!wh.respuestas) {
+    return `<div class="panel" style="margin-bottom:18px;">${head}
+      <p class="hint" style="margin:0;">Respondieron ${crNum(respondieron.filter((m) => !m.prueba).length)} en este período, pero el Worker de Cloudflare publicado todavía no guarda el texto. Hay que pegar el worker.js nuevo (repo del theme, backend/lookbook-discounts) y desplegarlo: desde ahí, lo que escriban aparece acá.</p>
+    </div>`;
+  }
+
+  const ultimo = (m) => m.respuestas[m.respuestas.length - 1].ts;
+  const conTexto = respondieron.filter((m) => m.respuestas && m.respuestas.length).sort((a, b) => ultimo(b).localeCompare(ultimo(a)));
+  const sinTexto = respondieron.filter((m) => !(m.respuestas && m.respuestas.length));
+  const desde = wh.respuestas_desde ? crFechaHora(wh.respuestas_desde).slice(0, 5) : null;
+
+  const tarjetas = conTexto.slice(0, CR_RESP_MAX).map((m) => `<div class="cr-resp">
+    <div class="cr-resp-head">
+      <div><b>${esc(m.nombre || '—')}</b>${m.prueba ? ' <span class="badge type">Prueba</span>' : ''} <span class="cr-muted">${esc(m.tel || '')}</span>
+        <span class="st-prod-sub cr-sub">Carrito ${crMoney(m.total)}${m.productos ? ` · ${esc(m.productos)}` : ''} · aviso del ${esc(crFechaHora(m.ts))}${m.segundo && m.segundo.wa === 'enviado' ? ` · 2º aviso ${esc(crFechaHora(m.segundo.ts))}` : ''}</span>
+      </div>
+      <div class="cr-resp-acc">
+        ${m.compra ? `<a href="${esc(m.compra.admin_url)}" target="_blank" rel="noopener">Compró #${esc(m.compra.numero)}</a> ${crBadgePago(m.compra.estado)}` : '<span class="cr-muted">No compró</span>'}
+        ${m.lead_url ? `<a href="${esc(m.lead_url)}" target="_blank" rel="noopener">Contestar en Kommo ↗</a>` : ''}
+      </div>
+    </div>
+    <div class="cr-msgs">${m.respuestas.map(crMsg).join('')}</div>
+    ${m.respuestas_mas ? `<p class="hint" style="margin:6px 0 0;">+ ${crNum(m.respuestas_mas)} mensaje${m.respuestas_mas === 1 ? '' : 's'} más: verlos en Kommo.</p>` : ''}
+  </div>`).join('');
+
+  const viejos = sinTexto.length ? `<p class="hint" style="margin:${conTexto.length ? '12px' : '0'} 0 0;">
+      ${conTexto.length ? 'También respondieron' : 'Respondieron'}, sin el texto guardado: ${sinTexto.map((m) => (m.lead_url
+        ? `<a href="${esc(m.lead_url)}" target="_blank" rel="noopener">${esc(m.nombre || m.tel || 'sin nombre')}</a>`
+        : esc(m.nombre || m.tel || 'sin nombre'))).join(', ')}.
+      ${desde ? `El texto se guarda desde el ${esc(desde)}: lo anterior` : 'Lo que escriban desde ahora va a aparecer acá; lo anterior'} sólo está en Kommo, igual que lo que entra por otro canal (Instagram, otro número).
+    </p>` : '';
+
+  return `<div class="panel" style="margin-bottom:18px;">
+    ${head}
+    ${tarjetas ? `<div class="cr-resps">${tarjetas}</div>` : ''}
+    ${conTexto.length > CR_RESP_MAX ? `<p class="hint" style="margin:8px 0 0;">Se muestran las ${CR_RESP_MAX} charlas más nuevas; el resto, filtrando "Respondieron" en la tabla de abajo.</p>` : ''}
+    ${viejos}
+  </div>`;
+}
+
+// Primer mensaje, cortado, para la columna "Respondió" de la tabla.
+function crRespCorta(m) {
+  if (!m.respuestas || !m.respuestas.length) return '';
+  const primero = m.respuestas[0].texto || '';
+  const todo = m.respuestas.map((r) => r.texto).join('\n');
+  const mas = m.respuestas.length - 1 + (m.respuestas_mas || 0);
+  return `<span class="st-prod-sub cr-sub cr-resp-corta" title="${esc(todo)}">“${esc(primero.length > 60 ? `${primero.slice(0, 60)}…` : primero)}”${mas ? ` +${mas}` : ''}</span>`;
+}
+
 const CR_FILTROS = {
   todos: { label: 'Todos', ok: () => true },
   compraron: { label: 'Compraron', ok: (m) => !!m.compra },
@@ -564,7 +636,7 @@ function crPintarMensajes() {
     <td class="cr-nowrap">${esc(crFechaHora(m.ts))}${m.segmento && m.segmento !== 'sin_dato' ? `<span class="st-prod-sub cr-sub" title="${esc(m.plantilla || '')}">${esc(m.etapa || m.segmento)}</span>` : ''}</td>
     <td>${wa(m)}${m.wa === 'error' && m.error ? `<span class="st-prod-sub cr-sub cr-err-txt">${esc(m.error)}</span>` : ''}${m.lectura ? `<span class="st-prod-sub cr-sub">${crLectura(m.lectura)}</span>` : ''}</td>
     <td>${crSegundo(m)}</td>
-    <td>${m.respondio ? `Sí · ${esc(crFechaHora(m.respondio))}` : '<span class="cr-muted">—</span>'}</td>
+    <td>${m.respondio ? `Sí · ${esc(crFechaHora(m.respondio))}${crRespCorta(m)}` : '<span class="cr-muted">—</span>'}</td>
     <td>${m.compra
       ? `<a href="${esc(m.compra.admin_url)}" target="_blank" rel="noopener">#${esc(m.compra.numero)}</a> ${crMoney(m.compra.total)} ${crBadgePago(m.compra.estado)}`
       : '<span class="cr-muted">—</span>'}</td>
@@ -614,8 +686,8 @@ function crRender() {
   ].join('');
 
   const resultados = [
-    crKpi('Respondieron', crNum(k.respondieron), pctResp === null ? 'en Kommo' : `${pctResp}% de los avisos · en Kommo`,
-      'Clientes que escribieron después del aviso, según Kommo. Cuenta los mensajes que Kommo engancha al lead o al contacto del aviso, hasta 7 días después.'),
+    crKpi('Respondieron', crNum(k.respondieron), pctResp === null ? 'escribieron después del aviso' : `${pctResp}% de los avisos`,
+      'Clientes que escribieron después del aviso, hasta 7 días después: los mensajes que Kommo engancha al lead o al contacto del aviso, más los que llegaron directo al WhatsApp minorista (ver "Lo que respondieron").'),
     crKpi('Compraron', crNum(k.compras), k.compras ? `${k.mismo_carrito} ${k.mismo_carrito === 1 ? 'terminó' : 'terminaron'} ese mismo carrito` : '&nbsp;',
       'Pedidos hasta 7 días después del aviso, de la misma persona (email o celular). "Ese mismo carrito" = el pedido es el carrito que se avisó.'),
     crKpi('Recuperado', crMoney(k.ingresos), k.ingresos_pendientes ? `+ ${crMoney(k.ingresos_pendientes)} pendiente de pago` : 'pedidos pagados',
@@ -638,6 +710,8 @@ function crRender() {
     <h4 class="cr-h">Resultados</h4>
     <div class="st-kpis">${resultados}</div>
 
+    ${crRespuestas(d)}
+
     <div class="panel" style="margin-bottom:18px;">
       ${panelHead('Día por día', 'Las barras son los avisos que salieron cada día; la línea, las compras recuperadas de esos avisos, en el día en que se hizo el pedido.')}
       ${crChart(d.por_dia)}
@@ -648,7 +722,7 @@ function crRender() {
     ${crTablaVentas(d.ventas)}
 
     <div class="panel">
-      ${panelHead('Avisos enviados', 'Uno por carrito abandonado. "Kommo" abre el lead, donde está la conversación si la persona respondió.',
+      ${panelHead('Avisos enviados', 'Uno por carrito abandonado. En "Respondió" va el primer mensaje de la persona (pasá el mouse para verlos todos); la charla completa está en "Lo que respondieron" y en Kommo.',
         `<select class="input cr-filtro" onchange="carritosFiltrar(this.value)">
           ${Object.entries(CR_FILTROS).map(([id, f]) => `<option value="${id}"${crState.filtro === id ? ' selected' : ''}>${esc(f.label)}</option>`).join('')}
         </select>`)}

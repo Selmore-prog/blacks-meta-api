@@ -3125,6 +3125,18 @@ button .cost-tag { margin-left: 8px; }
 .cr-tick.leido { color: #2563eb; }
 .cr-tick.err { color: #ef4444; white-space: normal; }
 
+/* Lo que respondieron: los mensajes del cliente como burbujas de WhatsApp. */
+.cr-resps { display: flex; flex-direction: column; gap: 10px; }
+.cr-resp { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; min-width: 0; }
+.cr-resp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 12px; flex-wrap: wrap; }
+.cr-resp-head > div:first-child { min-width: 0; flex: 1 1 280px; }
+.cr-resp-acc { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; white-space: nowrap; }
+.cr-msgs { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 9px; }
+.cr-msg { max-width: min(560px, 100%); background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px 12px 12px 12px; padding: 7px 10px 5px; }
+.cr-msg-txt { font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cr-msg-hora { display: block; text-align: right; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.cr-resp-corta { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: help; }
+
 /* Ajustes de envío (horario, 2º aviso, pago rechazado, lectura por mensaje).
    Reusa el <details> plegable de los ajustes del asistente (.ia-ajustes). */
 .cr-ajustes { margin-bottom: 18px; }
