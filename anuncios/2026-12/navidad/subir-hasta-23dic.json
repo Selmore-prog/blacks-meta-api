@@ -1,0 +1,46 @@
+{
+ "_que_es": "20-dic: la oferta de Navidad se estiró hasta el miércoles 23 (pedido de Sebastián: 'hasta el 23 estamos vendiendo'). Las placas de N1 y N2 y el video de N6 decían 'hasta el domingo 20': se rehicieron en ~/Desktop/piezas-motor/diciembre/navidad-23 y se cambia el creativo del MISMO anuncio. Aplicar: node scripts/subir-anuncios.js anuncios/2026-12/navidad/subir-hasta-23dic.json --actualizar",
+ "adset": "120251776022310783",
+ "piezas": [
+  {
+   "nombre": "N1 · Jean · $39.999",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/45/01-jean_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/916/01-jean_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/11/01-jean_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis y 6 cuotas",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "NAVIDAD BLACKS 🎄 El jean clásico recto que más vendemos a $39.999, y a $35.999 pagando por transferencia. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Hasta el miércoles 23, y en AMBA todavía llega para Navidad 🎁",
+   "texto_vertical": "NAVIDAD BLACKS 🎄 Jean clásico recto a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas. Hasta el miércoles 23."
+  },
+  {
+   "nombre": "N2 · Regalo · Jean + chomba",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/45/02-regalo-jean-chomba_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/916/02-regalo-jean-chomba_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/11/02-regalo-jean-chomba_11.jpg",
+   "titulo": "Jean $39.999 + chomba $30.999",
+   "descripcion": "Los dos: envío gratis y 6 cuotas sin interés",
+   "url": "https://blacksindumentaria.com.ar/#js-flash-sale",
+   "texto_feed": "¿No sabés qué regalar? 🎁 El jean clásico recto a $39.999 y la chomba micropiqué a $30.999: llevando los dos tenés envío gratis y 6 cuotas sin interés. 10% menos pagando por transferencia. Ofertas de Navidad sólo online, hasta el miércoles 23.",
+   "texto_vertical": "Regalo resuelto 🎁 Jean $39.999 + chomba $30.999. Los dos: envío gratis y 6 cuotas. Hasta el miércoles 23."
+  },
+  {
+   "nombre": "N6 · Video · Jean puesto",
+   "tipo": "video",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/video/n6-video-jean_45.mp4",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/video/n6-video-jean_916.mp4",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/video/n6-video-jean_11.mp4",
+   "portada_feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/video/n6-video-jean_45.jpg",
+   "portada_vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/video/n6-video-jean_916.jpg",
+   "portada_cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/navidad-23/video/n6-video-jean_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "En AMBA llega para Navidad · $35.999 por transferencia",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "NAVIDAD BLACKS 🎄 El jean clásico recto que más vendemos, a $39.999 ($35.999 pagando por transferencia). Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Llevando 2 tenés envío gratis y 6 cuotas sin interés. En AMBA todavía llega para Navidad 🎁",
+   "texto_vertical": "NAVIDAD BLACKS 🎄 Jean clásico recto a $39.999 ($35.999 por transferencia). Del 40 al 54, en 5 colores. En AMBA todavía llega para Navidad 🎁"
+  }
+ ]
+}

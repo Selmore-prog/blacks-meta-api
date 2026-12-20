@@ -1,14 +1,16 @@
 {
- "_que_es": "Video del jean puesto (el clip de Veo que vendió 6 veces como '18 · Video · Jean Clásico Recto') con el precio de Navidad. Generar: python3 scripts/video-anuncio.py \"/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/veo-jean-sin-texto.mp4\" anuncios/2026-12/navidad/video-jean.json ~/Desktop/piezas-motor/diciembre/navidad/video",
+ "_que_es": "Video del jean puesto (el clip de Veo que vendió 6 veces como '18 · Video · Jean Clásico Recto') con el precio de Navidad. Generar: python3 scripts/video-anuncio.py \"/Users/sebastianelmore/Desktop/piezas-motor/octubre/escenas sin texto/veo-jean-sin-texto.mp4\" anuncios/2026-12/navidad/video-jean.json ~/Desktop/piezas-motor/diciembre/navidad/video El 20-dic se estiró la oferta al miércoles 23: salida nueva en ~/Desktop/piezas-motor/diciembre/navidad-23/video.",
  "clave": "n6-video-jean",
  "titular": "JEAN CLÁSICO RECTO",
  "bajada": "Del 40 al 54, en cinco colores",
  "chip": "$39.999",
- "beneficio": "Precio de Navidad hasta el domingo 20",
+ "beneficio": "Precio de Navidad hasta el miércoles 23",
  "entra_titular": 0.3,
  "entra_chip": 2.6,
  "recorte_45": 0.45,
  "recorte_11": 0.5,
- "productos": [298859922],
+ "productos": [
+  298859922
+ ],
  "descuento": 21
 }

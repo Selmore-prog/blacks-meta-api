@@ -1,9 +1,9 @@
 {
-  "_que_es": "Piezas de NAVIDAD (miércoles 9 al domingo 20 de diciembre de 2026). Precios: los del Black Friday y el finde largo, los pone ~/tiendanube-tpl/revision-navidad/aplicar.cjs. Tachado = precio de lista de la tienda. Generar: python3 scripts/piezas-navidad.py anuncios/2026-12/navidad/piezas.json ~/Desktop/piezas-motor/diciembre/navidad --guia (y --banners para el carrusel del home).",
+  "_que_es": "Piezas de NAVIDAD (miércoles 9 al domingo 20 de diciembre de 2026; el 20-dic se estiró hasta el miércoles 23 y 01, 02 y los banners se rehicieron en ~/Desktop/piezas-motor/diciembre/navidad-23). Precios: los del Black Friday y el finde largo, los pone ~/tiendanube-tpl/revision-navidad/aplicar.cjs. Tachado = precio de lista de la tienda. Generar: python3 scripts/piezas-navidad.py anuncios/2026-12/navidad/piezas.json ~/Desktop/piezas-motor/diciembre/navidad --guia (y --banners para el carrusel del home).",
   "evento": "NAVIDAD BLACKS",
   "evento_corto": "NAVIDAD",
-  "fecha": "Hasta el domingo 20 · sólo online",
-  "fecha_banner": "Hasta el domingo 20 · Sólo online · Hasta 6 cuotas",
+  "fecha": "Hasta el miércoles 23 · sólo online",
+  "fecha_banner": "Hasta el miércoles 23 · Sólo online · Hasta 6 cuotas",
   "banda_derecha": "Hasta 6 cuotas|sin interés",
   "piezas": [
     {

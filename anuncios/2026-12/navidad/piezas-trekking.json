@@ -1,0 +1,22 @@
+{
+  "_que_es": "Zapatilla Trekking Pampero Bayo (nueva, cargada el 18-dic): pedido de Sebastián del 20-dic ('si querés podés hacer publicidad con esa también'). NO está en la oferta de Navidad: precio de la tienda $95.699, $86.129 por transferencia, 6 cuotas sin interés de $15.949, envío gratis (verificado en la ficha el 20-dic). Sin tachado ni % a propósito: el producto se cargó el 18-dic con lista $110.000 y nunca se vendió a ese precio. Talles con stock: 39 al 45, sólo negra. Fotos de la ficha. La 9:16 extiende el fondo de la foto cuadrada (~/Desktop/piezas-motor/diciembre/trekking/fuentes). Generar: python3 scripts/piezas-navidad.py anuncios/2026-12/navidad/piezas-trekking.json ~/Desktop/piezas-motor/diciembre/trekking --guia",
+  "evento": "NUEVA EN LA TIENDA",
+  "evento_corto": "NUEVA EN LA TIENDA",
+  "fecha": "Pampero Aventura",
+  "piezas": [
+    {
+      "clave": "11-trekking-bayo",
+      "estilo": "tarjeta",
+      "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/trekking/fuentes/bayo-montania.jpg",
+      "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/trekking/fuentes/bayo-montania_916.png",
+      "recorte": 0.5,
+      "posicion": "arriba",
+      "kicker": "Para regalar en Navidad",
+      "titular": "Zapatilla trekking Bayo",
+      "bajada": "Pampero · Del 39 al 45",
+      "precio": 95699,
+      "beneficio": "Envío gratis y 6 cuotas sin interés|$86.129 por transferencia",
+      "productos": [389203596]
+    }
+  ]
+}

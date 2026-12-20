@@ -39,9 +39,12 @@ on:
     # 00:29 y 00:49 ARG del 21. Minutos raros a propósito: GitHub demora los crons en
     # punto. Además lo hace Render en la primera visita al home, y la pasada de cada
     # hora (:20) por las dudas. (Black Friday 2026 usó 26-nov y 30-nov; el finde largo
-    # arrancó a mano el 3-dic.)
+    # arrancó a mano el 3-dic.) 20-dic: Navidad se volvió a prender a mano hasta el
+    # MIÉRCOLES 23 23:59 ARG (02:59 UTC del jueves 24): se prueba a las 00:09, 00:29 y
+    # 00:49 ARG del 24.
     - cron: '9,29,49 3 9 12 *'
     - cron: '9,29,49 3 21 12 *'
+    - cron: '9,29,49 3 24 12 *'
   workflow_dispatch:
     inputs:
       job:
@@ -121,7 +124,7 @@ jobs:
   # Si hubo cambio, relee el catálogo de Tiendanube, corrige los precios del
   # catálogo de Meta y refresca el home.
   flash-programada:
-    if: contains(fromJSON('["9,29,49 3 9 12 *","9,29,49 3 21 12 *"]'), github.event.schedule) || github.event.inputs.job == 'flash-programada'
+    if: contains(fromJSON('["9,29,49 3 9 12 *","9,29,49 3 21 12 *","9,29,49 3 24 12 *"]'), github.event.schedule) || github.event.inputs.job == 'flash-programada'
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}

@@ -1,0 +1,19 @@
+{
+ "_que_es": "Zapatilla Trekking Pampero Bayo (nueva, 18-dic), en el conjunto de ofertas de Navidad: pedido de Sebastián del 20-dic. Precio de la tienda (NO es de la oferta): $95.699, $86.129 por transferencia, envío gratis, 6 cuotas sin interés (verificado en la ficha el 20-dic). Placas: anuncios/2026-12/navidad/piezas-trekking.json. Aplicar: node scripts/subir-anuncios.js anuncios/2026-12/navidad/subir-trekking.json --aplicar",
+ "adset": "120251776022310783",
+ "piezas": [
+  {
+   "nombre": "N10 · Trekking Bayo · $95.699",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/trekking/45/11-trekking-bayo_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/trekking/916/11-trekking-bayo_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/trekking/11/11-trekking-bayo_11.jpg",
+   "titulo": "Zapatilla trekking Bayo — $95.699",
+   "descripcion": "Envío gratis · 6 cuotas sin interés",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/zapatilla-trekking-pampero-bayo/",
+   "texto_feed": "NUEVA EN LA TIENDA 🥾 La zapatilla trekking Bayo de Pampero, línea Aventura: suela Hypergrip de caucho natural con doble densidad para buen agarre, puntera y talón reforzados y tejido Texpores que respira. $95.699, o $86.129 pagando por transferencia. Envío gratis y 6 cuotas sin interés. Negra, del 39 al 45. En AMBA todavía llega para Navidad 🎁",
+   "texto_vertical": "NUEVA 🥾 Zapatilla trekking Bayo de Pampero a $95.699 ($86.129 por transferencia). Envío gratis y 6 cuotas sin interés. En AMBA todavía llega para Navidad 🎁"
+  }
+ ]
+}
