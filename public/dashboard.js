@@ -6186,6 +6186,7 @@ const HS_SUBS = {
   // donde se toca cómo se ve la tienda, y el subtítulo lo aclara.
   menu: 'Globitos, colores e imágenes en los ítems del menú. Se ve en toda la tienda.',
   beneficios: 'La tira de envío gratis, cuotas y cambios arriba de cada categoría.',
+  envios: 'Hasta qué hora se promete "Llega hoy" y qué días no salen envíos Flex. Vale para toda la tienda.',
 };
 
 // Acciones de la barra de arriba: cambian según la sub-pestaña abierta.
@@ -6234,6 +6235,7 @@ function switchHomePane(name) {
     bloques: 'loadHomeBlocks',
     menu: 'navCargar',
     beneficios: 'bfCargar',
+    envios: 'efCargar',
   }[name];
 
   if (!cargar) return;

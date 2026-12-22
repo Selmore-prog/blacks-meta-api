@@ -40,6 +40,7 @@ const navMenu = require('./navMenu');
 const navAssets = require('./navAssets');
 const benefits = require('./benefits');
 const precioVista = require('./precioVista');
+const envioFlex = require('./envioFlex');
 const equivalenteMinorista = require('./equivalenteMinorista');
 const feedChatgpt = require('./feedChatgpt');
 const metaPausa = require('./metaPausa');
@@ -106,6 +107,9 @@ app.use(async (req, res, next) => {
     // Precios a la vista (sin compra) de los mayoristas: los pide la ficha y la
     // grilla de la tienda. Sólo lectura: id de producto → precio que ya se ve.
     '/api/precio-vista',
+    // Días que sale el Envío Flex y su hora de corte: los piden la tienda, el
+    // checkout y el asistente IA. Sólo lectura. Se guarda en /panel, con sesión.
+    '/api/envio-flex',
     // La ficha mayorista pregunta si hay una versión por unidad del producto.
     // Sólo lectura: devuelve un producto minorista publicado (nombre, link, foto, precio).
     '/api/minorista',
@@ -1843,6 +1847,23 @@ app.get('/api/precio-vista', publicGetCors, wrap(async (req, res) => {
   // lista vieja hasta 10 min después de cargar un precio (19-nov).
   res.setHeader('Cache-Control', 'public, max-age=30');
   res.json(data);
+}));
+
+/* CORTES DEL ENVÍO FLEX (dic-2026). Qué días sale y hasta qué hora: con esto la
+   tienda corrige el "Llega hoy" que calcula Tiendanube. Ver src/envioFlex.js.
+   30 s de caché: un cambio de horario se tiene que ver enseguida. */
+app.options('/api/envio-flex', publicGetCors);
+app.get('/api/envio-flex', publicGetCors, wrap(async (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=30');
+  res.json(await envioFlex.publico());
+}));
+
+// Panel del dueño. ⚠️ Guarda en /panel: el control de sesión mira sólo la ruta.
+app.get('/api/envio-flex/panel', wrap(async (req, res) => {
+  res.json(await envioFlex.panel());
+}));
+app.post('/api/envio-flex/panel', wrap(async (req, res) => {
+  res.json({ ok: true, ...(await envioFlex.guardar(req.body || {})) });
 }));
 
 /* EQUIVALENTE MINORISTA (nov-2026): la ficha mayorista pregunta si la tienda

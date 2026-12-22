@@ -3327,3 +3327,26 @@ button .cost-tag { margin-left: 8px; }
 .attr-stories { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; padding-left: 10px; border-left: 2px solid var(--line); }
 .attr-story { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
 .attr-story span:first-child { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Envíos Flex (Home → Envíos Flex) ---------- */
+.ef-semana { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
+.ef-dia { display: grid; gap: 8px; align-content: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); font-size: 13px; }
+.ef-dia label { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+.ef-dia label input { width: 16px; height: 16px; accent-color: var(--text); }
+.ef-dia .input { padding: 7px 9px; width: 100%; }
+.ef-dia span { color: var(--muted); padding: 8px 0; }
+.ef-dia.ef-no { background: transparent; }
+.ef-fechas { display: grid; gap: 10px; }
+.ef-fecha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+.ef-fecha .input { width: auto; padding: 7px 9px; }
+.ef-fecha .ef-nota { flex: 1 1 180px; min-width: 0; }
+.ef-horario { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.ef-horario .input { width: 72px; padding: 7px 9px; }
+.ef-pie { align-items: center; }
+.ef-ahora { margin: 0 0 10px; font-size: 14px; }
+.ef-tabla { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+.ef-tabla > div { display: grid; grid-template-columns: 150px 130px 1fr; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--line); }
+.ef-tabla > div:first-child { border-top: 0; }
+.ef-tabla em { font-style: normal; color: var(--muted); }
+.ef-tabla .ef-no b { color: var(--muted); font-weight: 600; }
+@media (max-width: 560px) { .ef-tabla > div { grid-template-columns: 1fr auto; } .ef-tabla em { grid-column: 1 / -1; } .ef-tabla em:empty { display: none; } }
