@@ -164,7 +164,7 @@ const CSS = `
 .hb-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .hb-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 12px 22px; border-radius: var(--hb-radio);
+  min-height: 46px; padding: 12px 22px; border-radius: 8px;
   font-size: 14px; font-weight: 600; letter-spacing: .01em; text-decoration: none;
   border: 1px solid transparent; transition: transform .15s ease, opacity .15s ease;
 }
@@ -726,7 +726,7 @@ a.hb-rubro:hover .hb-rubro-media img { transform: scale(1.05); }
   .hb-rubros[data-hb-cols="2"] .hb-pic { aspect-ratio: 4 / 3; }
   .hb-rubros--texto .hb-rubro-body { min-height: 132px; }
 
-  .hb-faq-q { font-size: 17px; padding: 20px 0; }
+  .hb-faq-q { font-size: 16px; padding: 20px 0; }
   .hb-cinta-item { font-size: 14px; padding: 0 28px; }
 }
 
@@ -771,7 +771,7 @@ a.hb-rubro:hover .hb-rubro-media img { transform: scale(1.05); }
 .hb-vf--catalogo .hb-vf-media img { object-fit: contain; padding: 10% 8% 20%; }
 .hb-vf-tag {
   position: absolute; z-index: 2; left: 8px; top: 8px; max-width: calc(100% - 16px);
-  background: var(--hb-accent); color: #fff; font-size: 10px; font-weight: 800; line-height: 1;
+  background: var(--hb-accent); color: #fff; font-size: 11px; font-weight: 800; line-height: 1;
   letter-spacing: .09em; text-transform: uppercase; padding: 5px 7px 4px; border-radius: 3px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -791,10 +791,10 @@ a.hb-rubro:hover .hb-rubro-media img { transform: scale(1.05); }
 }
 .hb-vf-mini img { display: block; width: 100%; height: 100%; object-fit: contain; }
 a.hb-vf-mini:hover { transform: translateY(-2px); }
-.hb-vf-precio { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 12.5px; line-height: 1.2; }
+.hb-vf-precio { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 12px; line-height: 1.2; }
 .hb-vf-final { font-weight: 800; }
 .hb-vf-precio s, .hb-vf-cta s { font-size: 11px; color: var(--hb-muted); }
-.hb-vf-cuantas { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-muted); }
+.hb-vf-cuantas { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-muted); }
 .hb-vf-flecha { flex: none; font-size: 14px; line-height: 1; transition: transform .2s ease; }
 .hb-vf:hover .hb-vf-flecha { transform: translateX(3px); }
 
@@ -853,7 +853,7 @@ a.hb-vf-mini:hover { transform: translateY(-2px); }
 /* Sobre la foto de catálogo (fondo blanco) el número blanco no se ve. */
 .hb-vf--catalogo .hb-vf-num { -webkit-text-stroke-color: var(--hb-accent); text-shadow: none; filter: none; }
 .hb-vf-pie { padding: 10px 4px 0; display: grid; gap: 3px; }
-.hb-vf-kick { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--hb-accent); }
+.hb-vf-kick { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--hb-accent); }
 .hb-t-acento .hb-vf-kick { color: currentColor; }
 .hb-vid-e-marco .hb-vf-nombre {
   margin: 0; font-size: 13px; font-weight: 700; line-height: 1.25; color: inherit;
@@ -902,7 +902,7 @@ a.hb-vf-mini:hover { transform: translateY(-2px); }
   .hb-vid-e-etiqueta .hb-vf-ficha { margin: -30px 10px 0; padding: 8px 10px 8px 8px; gap: 10px; }
   .hb-vid-e-etiqueta .hb-vf-nombre { font-size: 13px; }
   .hb-vid-e-etiqueta .hb-vf-flecha { display: block; }
-  .hb-vf-tit { font-size: 19px; }
+  .hb-vf-tit { font-size: 18px; }
   .hb-vf-over { padding: 16px 14px 14px; }
   .hb-vf-num { font-size: 58px; }
   .hb-vid-e-marco .hb-vf-nombre { font-size: 14px; }
