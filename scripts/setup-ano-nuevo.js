@@ -144,7 +144,14 @@ const pesos = (n) => `$${Number(n).toLocaleString('es-AR')}`;
   if (flags.includes('activar') || flags.includes('ultimo-dia')) {
     const ads = await exigirAnuncios(ofertas, 'subir-ofertas.json');
     for (const a of ads) if (a.status !== 'ACTIVE') { await fbPost(a.id, { status: 'ACTIVE' }); console.log(`  ✓ ${a.name}`); }
-    await fbPost(ofertas.id, { status: 'ACTIVE', daily_budget: Math.round(PRESUPUESTO * 100), end_time: FIN });
+    // Si estaba programada para más adelante, "prender ya" también tiene que adelantar
+    // el inicio: con sólo ACTIVE, Meta seguía esperando al 30-dic (visto el 28-dic).
+    const { start_time: arranca } = await fbGet(`${ofertas.id}?fields=start_time`);
+    const adelantar = arranca && new Date(arranca).getTime() > Date.now();
+    await fbPost(ofertas.id, {
+      status: 'ACTIVE', daily_budget: Math.round(PRESUPUESTO * 100), end_time: FIN,
+      ...(adelantar ? { start_time: new Date(Date.now() + 3 * 60e3).toISOString() } : {}),
+    });
     console.log(`✓ OFERTAS prendidas a ${pesos(PRESUPUESTO)}/día hasta ${FIN}`);
     if (flags.includes('ultimo-dia')) {
       const adsU = await exigirAnuncios(ultimo, 'subir-ultimo-dia.json');
