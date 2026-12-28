@@ -52,7 +52,7 @@ test('el mensaje mayorista dirige a consultas sin precio ni beneficios minorista
   const message = completeMessage('Gran noticia: reingresó el pantalón', [product], 'mayorista',
     { enabled: true, items: [{ text: 'Hasta 6 cuotas sin interés' }] }, { contact: 'WhatsApp 11 1234-5678' });
   assert.match(message, /Volvió a estar disponible/);
-  assert.match(message, /Consultas mayoristas: WhatsApp 11 1234-5678/);
+  assert.match(message, /Cotizaciones para empresas: WhatsApp 11 1234-5678/);
   assert.match(message, /\/productos\/pantalon-cargo\//);
   assert.doesNotMatch(message, /Precio:|cuotas sin interés/);
   assert.equal(normalizeChannelTone('Che, atención: reingresó el pantalón'), 'Volvió a estar disponible el pantalón');
