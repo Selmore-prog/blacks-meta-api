@@ -249,21 +249,17 @@ async function fbGetAll(path, params = {}) {
 }
 
 /**
- * Varios objetos de Meta por ID en pocas llamadas (`?ids=`, de a 50). Si un
- * lote falla porque el token no ve alguno, se reintenta de a uno para no
- * perder los demás. Devuelve { id: objeto } sólo con los que se pudieron leer.
+ * Varios objetos de Meta por ID, de a 10 a la vez. Va uno por uno porque Meta sacó
+ * `?ids=` en la v26.0. Devuelve { id: objeto } sólo con los que se pudieron leer:
+ * si el token no ve alguno, no se pierden los demás.
  */
 async function fbByIds(ids, fields) {
   const out = {};
   const list = [...new Set(ids.map(String))];
-  for (let i = 0; i < list.length; i += 50) {
-    const lote = list.slice(i, i + 50);
-    try {
-      Object.assign(out, await fbGet('', { ids: lote.join(','), fields }));
-    } catch {
-      const sueltos = await Promise.all(lote.map((id) => fbGet(id, { fields }).catch(() => null)));
-      sueltos.forEach((o, j) => { if (o) out[lote[j]] = o; });
-    }
+  for (let i = 0; i < list.length; i += 10) {
+    const lote = list.slice(i, i + 10);
+    const objetos = await Promise.all(lote.map((id) => fbGet(id, { fields }).catch(() => null)));
+    objetos.forEach((o, j) => { if (o) out[lote[j]] = o; });
   }
   return out;
 }

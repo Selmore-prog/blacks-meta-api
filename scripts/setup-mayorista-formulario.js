@@ -43,7 +43,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, sinExplore } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -164,7 +164,7 @@ async function buscar(edge, nombre) {
   const aplicar = process.argv.includes('--aplicar') || activar;
 
   const base = await fbGet(`${CONJUNTO_WA}?fields=targeting,daily_budget`);
-  const t = base.targeting;
+  const t = sinExplore(base.targeting);
   const targeting = {
     geo_locations: t.geo_locations,
     age_min: t.age_min,

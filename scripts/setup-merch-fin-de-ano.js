@@ -33,7 +33,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -79,7 +79,7 @@ async function buscar(edge, nombre) {
     targeting_automation: { advantage_audience: 0 },
     publisher_platforms: ['facebook', 'instagram'],
     facebook_positions: ['feed', 'story', 'facebook_reels'],
-    instagram_positions: ['stream', 'story', 'reels', 'explore'],
+    instagram_positions: ['stream', 'story', 'reels'],
   };
 
   console.log(`\n${CAMPANA} › ${CONJUNTO} · $${PRESUPUESTO.toLocaleString('es-AR')}/día hasta el 15-dic · ${aplicar ? (activar ? 'ACTIVAR' : 'APLICAR (en pausa)') : 'vista previa'}`);

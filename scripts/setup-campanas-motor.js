@@ -46,7 +46,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, SOLO_SITIO } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN || process.env.META_PAGE_ACCESS_TOKEN;
 
 /* --------------------------------- Activos -------------------------------- */
@@ -221,6 +221,7 @@ function creativoCatalogo() {
   return {
     name: 'Catálogo · Motor Remarketing',
     product_set_id: SET_REMARKETING,
+    ...SOLO_SITIO,
     object_story_spec: {
       page_id: PAGINA,
       /* @blacks.indumentaria quedó asignada a esta cuenta publicitaria en el BM

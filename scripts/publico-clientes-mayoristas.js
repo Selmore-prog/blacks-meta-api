@@ -35,7 +35,7 @@ require('dotenv').config();
 const crypto = require('crypto');
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, sinExplore } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 const CUENTA = 'act_3195782590470274';
 const KOMMO = `https://${process.env.KOMMO_SUBDOMAIN}.kommo.com/api/v4`;
@@ -197,7 +197,7 @@ async function aplicarAConjuntos() {
   {
     for (const id of CONJUNTOS) {
       const s = await fbGet(`${id}?fields=name,targeting`);
-      const t = s.targeting;
+      const t = sinExplore(s.targeting);
       t.custom_audiences = [{ id: similar.id }];
       t.targeting_automation = { advantage_audience: 0 }; // el similar manda, no es sugerencia
       await fbPost(id, { targeting: t });

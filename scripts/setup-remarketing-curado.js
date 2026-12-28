@@ -43,7 +43,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, SOLO_SITIO } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 const CATALOGO = process.env.META_CATALOG_ID;
 
@@ -124,6 +124,7 @@ function creativo(nombre, productSetId, hashPortada, formatos) {
     name: `Pieza ${nombre}`,
     product_set_id: productSetId,
     object_type: 'SHARE',
+    ...SOLO_SITIO,
     object_story_spec: {
       page_id: PAGINA,
       instagram_user_id: IG_USER,

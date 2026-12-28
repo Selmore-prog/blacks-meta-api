@@ -81,7 +81,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, SOLO_SITIO } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -149,7 +149,7 @@ const REGLA_VERTICAL = {
 const reglaFeed = (esVideo) => ({
   publisher_platforms: ['facebook', 'instagram'],
   facebook_positions: esVideo ? ['feed', 'profile_feed', 'video_feeds'] : ['feed', 'profile_feed'],
-  instagram_positions: ['stream', 'explore', 'profile_feed'],
+  instagram_positions: ['stream', 'profile_feed'],
 });
 const REGLA_RESTO = { publisher_platforms: ['facebook', 'instagram', 'audience_network', 'messenger'] };
 
@@ -230,6 +230,7 @@ function creativo(p, activos) {
     name: `Pieza ${p.nombre}`,
     object_story_spec: { page_id: PAGINA, instagram_user_id: IG_USER },
     asset_feed_spec: afs,
+    ...SOLO_SITIO,
   };
 }
 
@@ -256,6 +257,7 @@ function creativoCarrusel(p, hashes) {
         })),
       },
     },
+    ...SOLO_SITIO,
   };
 }
 

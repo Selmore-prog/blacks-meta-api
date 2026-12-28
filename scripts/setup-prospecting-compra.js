@@ -35,7 +35,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, sinExplore } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -91,7 +91,7 @@ const TODOS = encodeURIComponent(JSON.stringify(['ACTIVE', 'PAUSED', 'PENDING_RE
   if (faltan.length) throw new Error(`No encuentro en el 01: ${faltan.join(', ')}`);
 
   console.log(`\n${CONJUNTO} · evento COMPRA · ${ANUNCIOS.length} anuncios · ${aplicar ? (activar ? 'ACTIVAR' : 'APLICAR (en pausa)') : 'vista previa'}`);
-  const t = viejo.targeting;
+  const t = sinExplore(viejo.targeting);
   console.log(`  edad ${t.age_min}-${t.age_max} · ${t.publisher_platforms} · fb ${t.facebook_positions} · ig ${t.instagram_positions}`);
   for (const a of elegidos) console.log(`  · ${a.name} (creativo ${a.creative.id})`);
   if (!aplicar) return console.log('\nCorré con --aplicar (en pausa) o --activar.');

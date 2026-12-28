@@ -31,7 +31,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const OFERTAS = '120251776022310783';

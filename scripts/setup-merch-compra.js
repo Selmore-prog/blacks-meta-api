@@ -33,7 +33,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, sinExplore, SOLO_SITIO } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -105,7 +105,7 @@ function creativoNuevo(viejo, nombre) {
   };
   if (a.videos) limpio.videos = a.videos.map(({ adlabels, video_id, thumbnail_hash }) => ({ adlabels, video_id, thumbnail_hash }));
   if (a.images) limpio.images = a.images.map(({ adlabels, hash }) => ({ adlabels, hash }));
-  return { name: `Pieza ${nombre}`, object_story_spec: { page_id: oss.page_id, instagram_user_id: oss.instagram_user_id }, asset_feed_spec: limpio };
+  return { name: `Pieza ${nombre}`, object_story_spec: { page_id: oss.page_id, instagram_user_id: oss.instagram_user_id }, asset_feed_spec: limpio, ...SOLO_SITIO };
 }
 
 (async () => {
@@ -113,7 +113,7 @@ function creativoNuevo(viejo, nombre) {
   const aplicar = process.argv.includes('--aplicar') || activar;
 
   const viejo = await fbGet(`${CONJUNTO_VIEJO}?fields=targeting`);
-  const t = viejo.targeting;
+  const t = sinExplore(viejo.targeting);
   const targeting = {
     geo_locations: t.geo_locations,
     age_min: t.age_min,

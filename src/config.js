@@ -1,4 +1,5 @@
 require('dotenv').config();
+const { API_VERSION } = require('./metaApi');
 
 function required(name, fallback = undefined) {
   const value = process.env[name] ?? fallback;
@@ -166,7 +167,7 @@ module.exports = {
     pageAccessToken: required('META_PAGE_ACCESS_TOKEN'),
     igUserId: required('IG_USER_ID'),
     pageId: required('META_PAGE_ID'),
-    apiVersion: 'v21.0',
+    apiVersion: API_VERSION, // se cambia en metaApi.js
     // Lectura de la cuenta publicitaria (gasto, ROAS, CAC). Token con scope ads_read;
     // si no hay uno específico, se intenta con el de página. Sin adAccountId, la
     // sección de pauta del panel simplemente no aparece (best-effort).

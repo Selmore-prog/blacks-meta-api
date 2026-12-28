@@ -36,7 +36,7 @@ const path = require('path');
 const { tnRequest, fetchKitDiscountPct } = require('../src/tiendanube');
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 const ARG_MAN = process.argv.indexOf('--manifiesto');
 const MANIFIESTO = ARG_MAN > -1 ? path.resolve(process.argv[ARG_MAN + 1])

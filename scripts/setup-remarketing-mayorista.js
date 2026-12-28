@@ -39,7 +39,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -110,7 +110,7 @@ const segmentacion = (visito, consulto) => ({
   excluded_custom_audiences: [{ id: consulto }, { id: CLIENTES_KOMMO }],
   publisher_platforms: ['facebook', 'instagram'],
   facebook_positions: ['feed', 'story', 'facebook_reels'],
-  instagram_positions: ['stream', 'story', 'reels', 'explore'],
+  instagram_positions: ['stream', 'story', 'reels'],
 });
 
 async function tamano(nombre, targeting) {

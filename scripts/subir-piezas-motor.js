@@ -46,7 +46,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, SOLO_SITIO } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -181,6 +181,7 @@ function creativo(p, hFeed, hStory) {
   return {
     name: `Pieza ${p.nombre}`,
     url_tags: UTM,
+    ...SOLO_SITIO,
     object_story_spec: { page_id: PAGINA, instagram_user_id: IG_USER },
     asset_feed_spec: {
       images: [

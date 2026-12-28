@@ -5134,7 +5134,7 @@ async function loadMetrics() {
     let html = `<div class="recommendation"><b>Recomendación:</b> ${esc(data.recommendation)}</div>`;
     if (data.pillars && data.pillars.length) {
       html += `<table class="insights"><thead><tr>
-        <th>Pilar</th><th>Posts</th><th>Alcance</th><th>Impres.</th><th>Guardados</th><th>Shares</th></tr></thead><tbody>`;
+        <th>Pilar</th><th>Posts</th><th>Alcance</th><th>Vistas</th><th>Guardados</th><th>Shares</th></tr></thead><tbody>`;
       for (const p of data.pillars) {
         html += `<tr><td><span class="badge pillar">${esc(p.pillar)}</span></td>
           <td>${p.posts_count}</td><td><b>${p.avg_reach || 0}</b></td>

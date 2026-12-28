@@ -21,7 +21,9 @@ async function syncPostInsights() {
   for (const asset of publishedAssets) {
     try {
       // Instagram Graph API endpoint para insights de media
-      const metrics = 'reach,impressions,saved,shares,likes,comments';
+      // Meta retiró `impressions` de Instagram; la reemplaza `views`. Se guarda en la
+      // misma columna (impressions) para no cortar el historial del panel.
+      const metrics = 'reach,views,saved,shares,likes,comments';
       const res = await fetch(
         `https://graph.facebook.com/${apiVersion}/${asset.meta_post_id}/insights?metric=${metrics}&access_token=${pageAccessToken}`
       );
@@ -43,7 +45,8 @@ async function syncPostInsights() {
 
       for (const item of data.data || []) {
         const val = item.values && item.values[0] ? item.values[0].value : 0;
-        if (item.name in values) values[item.name] = val;
+        const nombre = item.name === 'views' ? 'impressions' : item.name;
+        if (nombre in values) values[nombre] = val;
       }
 
       await pool.query(

@@ -45,7 +45,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API, SOLO_SITIO } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -104,7 +104,7 @@ async function buscar(edge, nombre) {
     excluded_custom_audiences: (t.excluded_custom_audiences || []).map((a) => ({ id: a.id })),
     targeting_automation: { advantage_audience: 0 },
     publisher_platforms: ['instagram'],
-    instagram_positions: ['stream', 'story', 'explore', 'reels', 'profile_feed'],
+    instagram_positions: ['stream', 'story', 'reels', 'profile_feed'],
   };
   const set = await fbGet(`${PRODUCT_SET}?fields=name,product_count`);
 
@@ -153,6 +153,7 @@ async function buscar(edge, nombre) {
       name: `Pieza ${ANUNCIO_CATALOGO}`,
       product_set_id: PRODUCT_SET,
       object_type: 'SHARE',
+      ...SOLO_SITIO,
       object_story_spec: {
         page_id: PAGINA,
         instagram_user_id: IG_USER,

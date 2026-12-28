@@ -257,6 +257,7 @@ app.get(['/health', '/api/health'], wrap(async (req, res) => {
     ai: hasGemini() ? 'gemini' : (config.groq.apiKey ? 'groq' : 'none'),
     aiImages: config.ai.useAiImages,
     timezone: config.timezone,
+    metaApi: config.meta.apiVersion,
     time: new Date().toISOString(),
     build: BUILD,
   });

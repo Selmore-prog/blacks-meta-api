@@ -36,7 +36,7 @@
 require('dotenv').config();
 
 const GRAPH = 'https://graph.facebook.com';
-const API = process.env.META_API_VERSION || 'v21.0';
+const { API_VERSION: API } = require('../src/metaApi');
 const TOKEN = process.env.META_ADS_ACCESS_TOKEN;
 
 const CUENTA = 'act_3195782590470274';
@@ -84,7 +84,7 @@ async function buscar(edge, nombre) {
     age_max: 64,
     targeting_automation: { advantage_audience: 0 },
     publisher_platforms: ['instagram', 'facebook'],
-    instagram_positions: ['stream', 'story', 'explore', 'reels', 'profile_feed'],
+    instagram_positions: ['stream', 'story', 'reels', 'profile_feed'],
     facebook_positions: ['facebook_reels'],
   };
 
