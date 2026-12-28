@@ -42,9 +42,11 @@ on:
     # arrancó a mano el 3-dic.) 20-dic: Navidad se volvió a prender a mano hasta el
     # MIÉRCOLES 23 23:59 ARG (02:59 UTC del jueves 24): se prueba a las 00:09, 00:29 y
     # 00:49 ARG del 24.
-    - cron: '9,29,49 3 9 12 *'
-    - cron: '9,29,49 3 21 12 *'
-    - cron: '9,29,49 3 24 12 *'
+    # AÑO NUEVO (~/tiendanube-tpl/revision-ano-nuevo/aplicar.cjs --programar): arranca el
+    # miércoles 30-dic 00:00 ARG y vence el miércoles 6-ene 23:59 ARG (02:59 UTC del 7).
+    # Las pasadas de Navidad (9, 21 y 24-dic) se sacaron el 28-dic: ya corrieron.
+    - cron: '9,29,49 3 30 12 *'
+    - cron: '9,29,49 3 7 1 *'
   workflow_dispatch:
     inputs:
       job:
@@ -124,7 +126,7 @@ jobs:
   # Si hubo cambio, relee el catálogo de Tiendanube, corrige los precios del
   # catálogo de Meta y refresca el home.
   flash-programada:
-    if: contains(fromJSON('["9,29,49 3 9 12 *","9,29,49 3 21 12 *","9,29,49 3 24 12 *"]'), github.event.schedule) || github.event.inputs.job == 'flash-programada'
+    if: contains(fromJSON('["9,29,49 3 30 12 *","9,29,49 3 7 1 *"]'), github.event.schedule) || github.event.inputs.job == 'flash-programada'
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}

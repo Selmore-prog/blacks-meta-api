@@ -1,0 +1,47 @@
+{
+ "adset": "120252070587450783",
+ "piezas": [
+  {
+   "nombre": "A1 · Jean · $39.999",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/45/01-jean_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/916/01-jean_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/11/01-jean_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis y 6 cuotas",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "AÑO NUEVO BLACKS 👖 El jean clásico recto que más vendemos a $39.999, y a $35.999 pagando por transferencia. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Hasta el miércoles 6.",
+   "texto_vertical": "AÑO NUEVO BLACKS 👖 Jean clásico recto a $39.999 ($35.999 por transferencia). Llevando 2, envío gratis y 6 cuotas. Hasta el miércoles 6."
+  },
+  {
+   "nombre": "A2 · Video · Jean puesto",
+   "tipo": "video",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/video/a2-video-jean_45.mp4",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/video/a2-video-jean_916.mp4",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/video/a2-video-jean_11.mp4",
+   "portada_feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/video/a2-video-jean_45.jpg",
+   "portada_vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/video/a2-video-jean_916.jpg",
+   "portada_cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/video/a2-video-jean_11.jpg",
+   "titulo": "Jean clásico recto — $39.999",
+   "descripcion": "$35.999 por transferencia · Llevá 2: envío gratis",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "Arrancá el año con jean nuevo. El clásico recto que más vendemos, a $39.999 ($35.999 pagando por transferencia). Del 40 al 54, en 5 colores, 100% algodón y hecho en Argentina. Llevando 2 tenés envío gratis y 6 cuotas sin interés. Hasta el miércoles 6.",
+   "texto_vertical": "Arrancá el año con jean nuevo 👖 Clásico recto a $39.999 ($35.999 por transferencia). Del 40 al 54, en 5 colores."
+  },
+  {
+   "nombre": "A3 · 3 jeans · Envío gratis",
+   "tipo": "imagen",
+   "feed": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/45/03-tres-jeans_45.jpg",
+   "vertical": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/916/03-tres-jeans_916.jpg",
+   "cuadrado": "/Users/sebastianelmore/Desktop/piezas-motor/diciembre/ano-nuevo/11/03-tres-jeans_11.jpg",
+   "titulo": "Llevá 3 jeans: 6 cuotas de $20.000",
+   "descripcion": "Envío gratis · 5 colores, del 40 al 54",
+   "cta": "SHOP_NOW",
+   "url": "https://blacksindumentaria.com.ar/productos/pantalones-jean-vaquero-clasico-recto-original/",
+   "texto_feed": "Renová los jeans de una vez: 3 clásicos rectos por $119.997, en 6 cuotas sin interés de $20.000 y con envío gratis. Combiná colores y talles como quieras, del 40 al 54. Pagando por transferencia, 10% menos. Hasta el miércoles 6.",
+   "texto_vertical": "3 jeans por $119.997: envío gratis y 6 cuotas sin interés de $20.000. Combiná colores y talles. Hasta el miércoles 6."
+  }
+ ]
+}

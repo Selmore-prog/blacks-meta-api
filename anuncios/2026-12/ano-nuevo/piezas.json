@@ -1,0 +1,63 @@
+{
+ "_que_es": "AÑO NUEVO BLACKS (miércoles 30-dic-2026 al miércoles 6-ene-2027). A1 repite la receta de N1 (11,5x en Navidad); A3 es la prueba para subir el margen (3 jeans dejan ~$21.000 contra ~$8.600 de uno). Tachado = precio que la tienda cobró del 24 al 29-dic. Generar: python3 scripts/piezas-ano-nuevo.py anuncios/2026-12/ano-nuevo/piezas.json ~/Desktop/piezas-motor/diciembre/ano-nuevo --guia",
+ "evento": "AÑO NUEVO BLACKS",
+ "evento_corto": "AÑO NUEVO",
+ "fecha": "Hasta el miércoles 6 · sólo online",
+ "banda_derecha": "Hasta 6 cuotas|sin interés",
+ "piezas": [
+  {
+   "clave": "01-jean",
+   "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros4.5.png",
+   "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros9.16.png",
+   "posicion": "arriba",
+   "recorte": 0,
+   "titular": "JEAN CLÁSICO RECTO",
+   "bajada": "Del 40 al 54 · 5 colores",
+   "lista": 43999,
+   "precio": 39999,
+   "chip": "$4.000 OFF",
+   "beneficio": "$35.999 por transferencia|Llevá 2: envío gratis y 6 cuotas",
+   "productos": [
+    298859922
+   ]
+  },
+  {
+   "clave": "03-tres-jeans",
+   "estilo": "tarjeta",
+   "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/rem-vaq.4.5.png",
+   "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/rem+vaq 9.16.png",
+   "recorte": 0.6,
+   "posicion": "abajo",
+   "posicion_916": "arriba",
+   "fecha": "Hasta el miércoles 6",
+   "kicker": "Arrancá el año con jeans nuevos",
+   "titular": "Jean clásico recto",
+   "lineas_precio": [
+    "1 jean|$39.999",
+    "2 jeans|$79.998",
+    "3 jeans|$119.997"
+   ],
+   "beneficio": "Desde 2: envío gratis y 6 cuotas sin interés|10% menos pagando por transferencia",
+   "productos": [
+    298859922
+   ]
+  },
+  {
+   "clave": "08-jean-ultimo-dia",
+   "fuente_45": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros4.5.png",
+   "fuente_916": "/Users/sebastianelmore/Desktop/piezas-motor/octubre/nuevAS/vaqueros9.16.png",
+   "posicion": "arriba",
+   "recorte": 0,
+   "fecha": "Último día · termina hoy 23:59",
+   "titular": "JEAN CLÁSICO RECTO",
+   "bajada": "Del 40 al 54 · 5 colores",
+   "lista": 43999,
+   "precio": 39999,
+   "chip": "$4.000 OFF",
+   "beneficio": "$35.999 por transferencia|Llevá 2: envío gratis y 6 cuotas",
+   "productos": [
+    298859922
+   ]
+  }
+ ]
+}

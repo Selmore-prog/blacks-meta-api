@@ -212,7 +212,7 @@ def maquetar(pieza, formato, draw):
         lista, precio = pieza.get("lista"), pieza["precio"]
         extra = {}
         if lista and lista > precio:
-            extra = {"chip": f"{off(lista, precio)}% OFF", "f_chip": f_chip, "tachado": pesos(lista), "f_tach": f_tach}
+            extra = {"chip": pieza.get("chip") or f"{off(lista, precio)}% OFF", "f_chip": f_chip, "tachado": pesos(lista), "f_tach": f_tach}
         sumar("precio", pesos(precio), f_precio, int(ancho * 0.030), **extra)
     # "|" en el beneficio = un renglón por beneficio ("Llevando 2, envío gratis|Hasta 6 cuotas…").
     for i, linea in enumerate((pieza.get("beneficio") or "").split("|")):

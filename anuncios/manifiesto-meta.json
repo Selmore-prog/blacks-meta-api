@@ -863,6 +863,51 @@
       "descuento": 21,
       "precio_transferencia": 35999,
       "envio_gratis": true
+    },
+    {
+      "ad_id": "120252070589290783",
+      "nombre": "A1 · Jean · $39.999 (Año Nuevo)",
+      "productos": [
+        298859922,
+        298859922
+      ],
+      "precio": 39999,
+      "precio_transferencia": 35999,
+      "envio_gratis": true
+    },
+    {
+      "ad_id": "120252070593120783",
+      "nombre": "A2 · Video · Jean puesto (Año Nuevo)",
+      "productos": [
+        298859922,
+        298859922
+      ],
+      "precio": 39999,
+      "precio_transferencia": 35999,
+      "envio_gratis": true
+    },
+    {
+      "ad_id": "120252070593990783",
+      "nombre": "A3 · 3 jeans · Envío gratis (Año Nuevo)",
+      "productos": [
+        298859922,
+        298859922,
+        298859922
+      ],
+      "precio": 39999,
+      "precio_total": 119997,
+      "envio_gratis": true
+    },
+    {
+      "ad_id": "120252070589300783",
+      "nombre": "A8 · Jean · Último día (Año Nuevo)",
+      "productos": [
+        298859922,
+        298859922
+      ],
+      "precio": 39999,
+      "precio_transferencia": 35999,
+      "envio_gratis": true
     }
   ]
 }

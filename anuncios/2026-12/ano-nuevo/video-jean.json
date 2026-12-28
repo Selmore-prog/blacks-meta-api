@@ -1,0 +1,15 @@
+{
+ "_que_es": "El video del jean puesto (N6 de Navidad: 12,8x) con el precio de Año Nuevo. python3 scripts/video-anuncio.py \"~/Desktop/piezas-motor/octubre/escenas sin texto/veo-jean-sin-texto.mp4\" anuncios/2026-12/ano-nuevo/video-jean.json ~/Desktop/piezas-motor/diciembre/ano-nuevo/video",
+ "clave": "a2-video-jean",
+ "titular": "JEAN CLÁSICO RECTO",
+ "bajada": "Del 40 al 54, en cinco colores",
+ "chip": "$39.999",
+ "beneficio": "Precio de Año Nuevo hasta el miércoles 6",
+ "entra_titular": 0.3,
+ "entra_chip": 2.6,
+ "recorte_45": 0.45,
+ "recorte_11": 0.5,
+ "productos": [
+  298859922
+ ]
+}
